@@ -3,8 +3,8 @@ import { PayrollService } from "./payroll.service";
 
 function setup(over: Record<string, any> = {}) {
   const prisma: any = {
-    payrollSettings: { findUnique: jest.fn(async () => ({ masterBaseRub: 3000, receiverBaseRub: 500 })), upsert: jest.fn() },
-    visitHistory: { findUnique: jest.fn(async () => ({ id: 1, completedAt: null, receiverId: null })), update: jest.fn((a) => ({ op: "visit", a })) },
+    payrollSettings: { findUnique: jest.fn(async () => ({ masterBaseRub: 3, receiverBaseRub: 1 })), upsert: jest.fn() },
+    visitHistory: { findUnique: jest.fn(async () => ({ id: 1, priceRub: 100000, completedAt: null, receiverId: null })), update: jest.fn((a) => ({ op: "visit", a })) },
     staff: { findMany: jest.fn(async () => [{ id: 7, fullName: "Мастер" }]), findUnique: jest.fn() },
     payrollEntry: {
       createMany: jest.fn(),
@@ -36,7 +36,7 @@ describe("PayrollService.syncMasters", () => {
   it("если машина уже закрыта, начисление сразу «начислено»", async () => {
     const closed = new Date("2026-11-20T10:00:00Z");
     const { svc, prisma } = setup();
-    prisma.visitHistory.findUnique.mockResolvedValue({ completedAt: closed });
+    prisma.visitHistory.findUnique.mockResolvedValue({ priceRub: 100000, completedAt: closed });
     await svc.syncMasters(1, [7], []);
     expect(prisma.payrollEntry.createMany.mock.calls[0][0].data[0].accruedAt).toBe(closed);
   });
@@ -58,7 +58,7 @@ describe("PayrollService.setReceiver", () => {
     await svc.setReceiver(1, 5, {} as any);
     expect(prisma.payrollEntry.deleteMany).toHaveBeenCalledWith({ where: { visitId: 1, role: "RECEIVER" } });
     expect(prisma.payrollEntry.create).toHaveBeenCalledWith({
-      data: { visitId: 1, staffId: 5, staffName: "Админ", role: "RECEIVER", baseRub: 500, accruedAt: null },
+      data: { visitId: 1, staffId: 5, staffName: "Админ", role: "RECEIVER", baseRub: 1000, accruedAt: null },
     });
   });
 

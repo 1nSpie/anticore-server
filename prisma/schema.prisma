@@ -599,8 +599,25 @@ model Staff {
   handovers           VisitHandover[]
   receivedVisits      VisitHistory[]      @relation("VisitReceiver")
   payrollEntries      PayrollEntry[]
+  refreshTokens       StaffRefreshToken[]
 
   @@map("staff")
+}
+
+/// Долгоживущие refresh-сессии админов. Секрет токена в базе не хранится.
+model StaffRefreshToken {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  subject   String   @db.VarChar(64)
+  staffId   Int?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  staff Staff? @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@index([subject])
+  @@index([staffId])
+  @@map("staff_refresh_tokens")
 }
 
 /// Журнал входов и действий сотрудников/админа (ТЗ 6.6).
@@ -1144,9 +1161,10 @@ enum PayrollRole {
   RECEIVER
 }
 
-/// Единственная строка (id = 1): базовые ставки за заказ, в рублях. Начисление копирует ставку на момент назначения.
+/// Единственная строка (id = 1): базовые ставки за заказ в процентах от стоимости заказа.
 model PayrollSettings {
   id              Int      @id @default(1)
+  /// Суффикс Rub исторический: значения хранятся как целые проценты.
   masterBaseRub   Int      @default(0)
   receiverBaseRub Int      @default(0)
   updatedAt       DateTime @updatedAt

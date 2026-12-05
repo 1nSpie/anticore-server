@@ -175,6 +175,11 @@ export type CrmDayLimit = Prisma.CrmDayLimitModel
  */
 export type Staff = Prisma.StaffModel
 /**
+ * Model StaffRefreshToken
+ * Долгоживущие refresh-сессии админов. Секрет токена в базе не хранится.
+ */
+export type StaffRefreshToken = Prisma.StaffRefreshTokenModel
+/**
  * Model StaffAuditLog
  * Журнал входов и действий сотрудников/админа (ТЗ 6.6).
  */
@@ -286,7 +291,7 @@ export type VisitWorkItem = Prisma.VisitWorkItemModel
 export type VisitHandover = Prisma.VisitHandoverModel
 /**
  * Model PayrollSettings
- * Единственная строка (id = 1): базовые ставки за заказ, в рублях. Начисление копирует ставку на момент назначения.
+ * Единственная строка (id = 1): базовые ставки за заказ в процентах от стоимости заказа.
  */
 export type PayrollSettings = Prisma.PayrollSettingsModel
 /**

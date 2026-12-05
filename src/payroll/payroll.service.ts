@@ -28,15 +28,16 @@ export class PayrollService {
 
   async getSettings() {
     const row = await this.prisma.payrollSettings.findUnique({ where: { id: 1 } });
-    return { masterBaseRub: row?.masterBaseRub ?? 0, receiverBaseRub: row?.receiverBaseRub ?? 0 };
+    const percent = (value: number | undefined) => value != null && value >= 0 && value <= 100 ? value : 0;
+    return { masterBasePercent: percent(row?.masterBaseRub), receiverBasePercent: percent(row?.receiverBaseRub) };
   }
 
   async updateSettings(dto: UpdatePayrollSettingsDto, req: Request) {
     const before = await this.getSettings();
     await this.prisma.payrollSettings.upsert({
       where: { id: 1 },
-      create: { id: 1, ...dto },
-      update: dto,
+      create: { id: 1, masterBaseRub: dto.masterBasePercent, receiverBaseRub: dto.receiverBasePercent },
+      update: { masterBaseRub: dto.masterBasePercent, receiverBaseRub: dto.receiverBasePercent },
     });
     await this.audit.log({ action: StaffAuditAction.PAYROLL_SETTINGS_CHANGED, actor: adminActor(req), req, meta: { before, after: { ...dto } } });
     return this.getSettings();
@@ -63,9 +64,10 @@ export class PayrollService {
   // --- Начисления по записи ---
 
   /** Копия ставки на момент назначения: смена настроек старые начисления не трогает. */
-  private async rateFor(role: PayrollRole): Promise<number> {
+  private async rateFor(role: PayrollRole, priceRub: number | null): Promise<number> {
     const s = await this.getSettings();
-    return role === PayrollRole.MASTER ? s.masterBaseRub : s.receiverBaseRub;
+    const percent = role === PayrollRole.MASTER ? s.masterBasePercent : s.receiverBasePercent;
+    return Math.round((priceRub ?? 0) * percent / 100);
   }
 
   /**
@@ -77,11 +79,11 @@ export class PayrollService {
       await this.prisma.payrollEntry.deleteMany({ where: { visitId, role: PayrollRole.MASTER, staffId: { in: removed } } });
     }
     if (!added.length) return;
-    const [visit, staff, baseRub] = await Promise.all([
-      this.prisma.visitHistory.findUnique({ where: { id: visitId }, select: { completedAt: true } }),
+    const [visit, staff] = await Promise.all([
+      this.prisma.visitHistory.findUnique({ where: { id: visitId }, select: { completedAt: true, priceRub: true } }),
       this.prisma.staff.findMany({ where: { id: { in: added } }, select: { id: true, fullName: true } }),
-      this.rateFor(PayrollRole.MASTER),
     ]);
+    const baseRub = await this.rateFor(PayrollRole.MASTER, visit?.priceRub ?? null);
     await this.prisma.payrollEntry.createMany({
       data: staff.map((s) => ({
         visitId,
@@ -99,7 +101,7 @@ export class PayrollService {
   async setReceiver(visitId: number, staffId: number | null, req: Request) {
     const visit = await this.prisma.visitHistory.findUnique({
       where: { id: visitId },
-      select: { id: true, receiverId: true, completedAt: true },
+      select: { id: true, receiverId: true, completedAt: true, priceRub: true },
     });
     if (!visit) throw new NotFoundException("Запись не найдена");
     if (visit.receiverId === staffId) return this.forVisit(visitId);
@@ -113,7 +115,7 @@ export class PayrollService {
       }
       fullName = staff.fullName;
     }
-    const baseRub = staffId === null ? 0 : await this.rateFor(PayrollRole.RECEIVER);
+    const baseRub = staffId === null ? 0 : await this.rateFor(PayrollRole.RECEIVER, visit.priceRub);
 
     await this.prisma.$transaction([
       this.prisma.visitHistory.update({ where: { id: visitId }, data: { receiverId: staffId } }),

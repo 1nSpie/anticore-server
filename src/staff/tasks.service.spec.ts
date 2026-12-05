@@ -44,11 +44,13 @@ function setup(task: any, staff: any = { role: "MASTER", blockedAt: null, fullNa
 const row = (over: any = {}) => ({ id: 5, staffId: 7, status: "NEW", dueAt: null, confirmedAt: null, ...over });
 
 describe("TasksService — админ", () => {
-  it("создаёт задачу только активному мастеру", async () => {
-    for (const staff of [null, { role: "ADMIN", blockedAt: null, fullName: "А" }, { role: "MASTER", blockedAt: new Date(), fullName: "Б" }]) {
+  it("создаёт задачу активному мастеру или администратору", async () => {
+    for (const staff of [null, { role: "MASTER", blockedAt: new Date(), fullName: "Б" }]) {
       const { svc } = setup(null, staff);
       await expect(svc.create({ staffId: 7, title: "Помыть пост" } as any, {} as any)).rejects.toBeInstanceOf(BadRequestException);
     }
+    const { svc } = setup(null, { role: "ADMIN", blockedAt: null, fullName: "А" });
+    await expect(svc.create({ staffId: 7, title: "Проверить оплату" } as any, {} as any)).resolves.toBeDefined();
   });
 
   it("мастер сразу получает уведомление о новой задаче", async () => {

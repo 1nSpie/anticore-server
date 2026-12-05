@@ -58,7 +58,7 @@ export class TasksService {
   }
 
   async create(dto: CreateTaskDto, req: Request) {
-    await this.requireActiveMaster(dto.staffId);
+    await this.requireActiveAssignee(dto.staffId);
     const task = await this.prisma.task.create({
       data: {
         staffId: dto.staffId,
@@ -90,7 +90,7 @@ export class TasksService {
     if (current.status === TaskStatus.CANCELLED || current.confirmedAt) {
       throw new BadRequestException("Закрытую задачу нельзя изменить");
     }
-    if (dto.staffId && dto.staffId !== current.staffId) await this.requireActiveMaster(dto.staffId);
+    if (dto.staffId && dto.staffId !== current.staffId) await this.requireActiveAssignee(dto.staffId);
     const task = await this.prisma.task.update({
       where: { id },
       data: {
@@ -281,9 +281,9 @@ export class TasksService {
     return t;
   }
 
-  private async requireActiveMaster(staffId: number) {
+  private async requireActiveAssignee(staffId: number) {
     const s = await this.prisma.staff.findUnique({ where: { id: staffId }, select: { role: true, blockedAt: true, fullName: true } });
     if (!s) throw new BadRequestException("Сотрудник не найден");
-    if (s.role !== StaffRole.MASTER || s.blockedAt) throw new BadRequestException(`«${s.fullName}» нельзя назначить: не мастер или заблокирован`);
+    if ((s.role !== StaffRole.MASTER && s.role !== StaffRole.ADMIN) || s.blockedAt) throw new BadRequestException(`«${s.fullName}» нельзя назначить: не сотрудник или заблокирован`);
   }
 }

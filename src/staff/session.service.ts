@@ -1,4 +1,5 @@
 import { Injectable, UnauthorizedException } from "@nestjs/common";
+import { generateOpaqueToken, hashOpaqueToken, safeCompareTokenHash } from "../cabinet/common/crypto.util";
 import { Request } from "express";
 import { StaffRole } from "../../generated/prisma/client";
 import { ADMIN_ENV_SUBJECT, AdminAuthService, staffIdFromSubject } from "../auth/admin-auth.service";
@@ -22,9 +23,14 @@ export interface SessionUser {
 export interface SessionResult {
   token: string;
   user: SessionUser;
+  refreshCookie?: string;
 }
 
 export const ENV_ADMIN_USER: SessionUser = { role: "ADMIN", kind: "admin", id: null, login: "admin", fullName: "Администратор", locations: [] };
+
+const configuredRefreshDays = Number.parseFloat(process.env.ADMIN_REFRESH_TTL_DAYS ?? "90");
+export const ADMIN_REFRESH_TTL_DAYS = Number.isFinite(configuredRefreshDays) && configuredRefreshDays > 0 ? configuredRefreshDays : 90;
+export const ADMIN_REFRESH_TTL_MS = ADMIN_REFRESH_TTL_DAYS * 24 * 60 * 60 * 1000;
 
 /**
  * Единый вход (`POST /admin/login`) и «кто я» (`GET /admin/me`).
@@ -49,16 +55,62 @@ export class SessionService {
 
     if (this.adminAuth.validateCredentials(dto.login, dto.password)) {
       await this.audit.log({ action: StaffAuditAction.LOGIN, actor: login, req, meta: { kind: "env-admin" } });
-      return { token: this.adminAuth.createToken(ADMIN_ENV_SUBJECT), user: ENV_ADMIN_USER };
+      return this.withRefresh({ token: this.adminAuth.createToken(ADMIN_ENV_SUBJECT), user: ENV_ADMIN_USER }, ADMIN_ENV_SUBJECT, null);
     }
 
     const staff = await this.staffAuth.authenticate(dto.login, dto.password, req);
     const user = toSessionUser(staff);
-    return {
+    const result = {
       // Администратор-сотрудник работает в админке тем же токеном, что и env-админ, но привязанным к его учётке
       token: staff.role === StaffRole.ADMIN ? this.adminAuth.createToken(`staff:${staff.id}`) : this.staffTokens.sign(staff.id, staff.role),
       user,
     };
+    return staff.role === StaffRole.ADMIN ? this.withRefresh(result, `staff:${staff.id}`, staff.id) : result;
+  }
+
+  async refreshAdmin(refreshCookie: string | undefined): Promise<SessionResult> {
+    const parsed = parseRefreshCookie(refreshCookie);
+    if (!parsed) throw new UnauthorizedException("Сессия не найдена");
+    const row = await this.prisma.staffRefreshToken.findUnique({ where: { id: parsed.id } });
+    if (!row || row.expiresAt < new Date() || !safeCompareTokenHash(row.tokenHash, parsed.secret)) {
+      if (row) await this.prisma.staffRefreshToken.delete({ where: { id: row.id } }).catch(() => undefined);
+      throw new UnauthorizedException("Сессия истекла");
+    }
+
+    let user: SessionUser;
+    let staffId: number | null = null;
+    if (row.subject === ADMIN_ENV_SUBJECT) {
+      user = ENV_ADMIN_USER;
+    } else {
+      staffId = staffIdFromSubject(row.subject);
+      const staff = staffId === null ? null : await this.prisma.staff.findUnique({ where: { id: staffId } });
+      if (!staff || staff.blockedAt || staff.role !== StaffRole.ADMIN) {
+        await this.prisma.staffRefreshToken.delete({ where: { id: row.id } }).catch(() => undefined);
+        throw new UnauthorizedException("Учётная запись недоступна");
+      }
+      user = toSessionUser(staff);
+    }
+
+    await this.prisma.staffRefreshToken.delete({ where: { id: row.id } });
+    return this.withRefresh({ token: this.adminAuth.createToken(row.subject), user }, row.subject, staffId);
+  }
+
+  async logoutAdmin(refreshCookie: string | undefined): Promise<void> {
+    const parsed = parseRefreshCookie(refreshCookie);
+    if (parsed) await this.prisma.staffRefreshToken.delete({ where: { id: parsed.id } }).catch(() => undefined);
+  }
+
+  private async withRefresh(result: SessionResult, subject: string, staffId: number | null): Promise<SessionResult> {
+    const secret = generateOpaqueToken();
+    const row = await this.prisma.staffRefreshToken.create({
+      data: {
+        tokenHash: hashOpaqueToken(secret),
+        subject,
+        staffId,
+        expiresAt: new Date(Date.now() + ADMIN_REFRESH_TTL_MS),
+      },
+    });
+    return { ...result, refreshCookie: `${row.id}:${secret}` };
   }
 
   /** Кто владелец токена (любого из двух видов). Недействительный, истёкший, заблокированный — 401. */
@@ -84,6 +136,13 @@ export class SessionService {
 
     throw new UnauthorizedException("Недействительная авторизация");
   }
+}
+
+function parseRefreshCookie(cookie: string | undefined): { id: string; secret: string } | null {
+  if (!cookie) return null;
+  const i = cookie.indexOf(":");
+  if (i < 1 || i === cookie.length - 1) return null;
+  return { id: cookie.slice(0, i), secret: cookie.slice(i + 1) };
 }
 
 function toSessionUser(staff: { id: number; login: string; fullName: string; role: StaffRole; locations: string[] }): SessionUser {
