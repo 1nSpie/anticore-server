@@ -599,8 +599,25 @@ model Staff {
   handovers           VisitHandover[]
   receivedVisits      VisitHistory[]      @relation("VisitReceiver")
   payrollEntries      PayrollEntry[]
+  refreshTokens       StaffRefreshToken[]
 
   @@map("staff")
+}
+
+/// Долгоживущие refresh-сессии админов. Секрет токена в базе не хранится.
+model StaffRefreshToken {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  subject   String   @db.VarChar(64)
+  staffId   Int?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  staff Staff? @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@index([subject])
+  @@index([staffId])
+  @@map("staff_refresh_tokens")
 }
 
 /// Журнал входов и действий сотрудников/админа (ТЗ 6.6).

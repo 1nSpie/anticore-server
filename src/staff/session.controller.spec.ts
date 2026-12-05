@@ -22,6 +22,7 @@ describe("SessionController.login — cookie под роль", () => {
     const session: any = {
       login: jest.fn(async () => ({
         token: "tkn",
+        refreshCookie: kind === "admin" ? "refresh-cookie" : undefined,
         user: { role: kind === "admin" ? "ADMIN" : "MASTER", kind, id: 1, login: "u", fullName: "U", locations: [] },
       })),
     };
@@ -30,9 +31,10 @@ describe("SessionController.login — cookie под роль", () => {
     return { res, body };
   };
 
-  it("админ: cookie admin_token на 12 часов, cookie мастера сбрасывается; в ответе роль и kind", async () => {
+  it("админ: access-cookie на 30 дней и refresh-cookie на 90 дней, cookie мастера сбрасывается", async () => {
     const { res, body } = await run("admin");
-    expect(res.cookie).toHaveBeenCalledWith("admin_token", "tkn", expect.objectContaining({ httpOnly: true, maxAge: 12 * 3600 * 1000 }));
+    expect(res.cookie).toHaveBeenCalledWith("admin_token", "tkn", expect.objectContaining({ httpOnly: true, maxAge: 30 * 86400 * 1000 }));
+    expect(res.cookie).toHaveBeenCalledWith("admin_refresh", "refresh-cookie", expect.objectContaining({ httpOnly: true, maxAge: 90 * 86400 * 1000 }));
     expect(res.clearCookie).toHaveBeenCalledWith("staff_token", expect.anything());
     expect(body).toMatchObject({ success: true, token: "tkn", role: "ADMIN", kind: "admin" });
   });

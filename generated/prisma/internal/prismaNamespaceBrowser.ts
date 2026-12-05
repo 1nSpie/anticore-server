@@ -82,6 +82,7 @@ export const ModelName = {
   SmsLog: 'SmsLog',
   CrmDayLimit: 'CrmDayLimit',
   Staff: 'Staff',
+  StaffRefreshToken: 'StaffRefreshToken',
   StaffAuditLog: 'StaffAuditLog',
   VisitStaff: 'VisitStaff',
   Checkin: 'Checkin',
@@ -556,6 +557,18 @@ export const StaffScalarFieldEnum = {
 } as const
 
 export type StaffScalarFieldEnum = (typeof StaffScalarFieldEnum)[keyof typeof StaffScalarFieldEnum]
+
+
+export const StaffRefreshTokenScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  subject: 'subject',
+  staffId: 'staffId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type StaffRefreshTokenScalarFieldEnum = (typeof StaffRefreshTokenScalarFieldEnum)[keyof typeof StaffRefreshTokenScalarFieldEnum]
 
 
 export const StaffAuditLogScalarFieldEnum = {

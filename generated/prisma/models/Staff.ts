@@ -290,6 +290,7 @@ export type StaffWhereInput = {
   handovers?: Prisma.VisitHandoverListRelationFilter
   receivedVisits?: Prisma.VisitHistoryListRelationFilter
   payrollEntries?: Prisma.PayrollEntryListRelationFilter
+  refreshTokens?: Prisma.StaffRefreshTokenListRelationFilter
 }
 
 export type StaffOrderByWithRelationInput = {
@@ -316,6 +317,7 @@ export type StaffOrderByWithRelationInput = {
   handovers?: Prisma.VisitHandoverOrderByRelationAggregateInput
   receivedVisits?: Prisma.VisitHistoryOrderByRelationAggregateInput
   payrollEntries?: Prisma.PayrollEntryOrderByRelationAggregateInput
+  refreshTokens?: Prisma.StaffRefreshTokenOrderByRelationAggregateInput
 }
 
 export type StaffWhereUniqueInput = Prisma.AtLeast<{
@@ -345,6 +347,7 @@ export type StaffWhereUniqueInput = Prisma.AtLeast<{
   handovers?: Prisma.VisitHandoverListRelationFilter
   receivedVisits?: Prisma.VisitHistoryListRelationFilter
   payrollEntries?: Prisma.PayrollEntryListRelationFilter
+  refreshTokens?: Prisma.StaffRefreshTokenListRelationFilter
 }, "id" | "login">
 
 export type StaffOrderByWithAggregationInput = {
@@ -410,6 +413,7 @@ export type StaffCreateInput = {
   handovers?: Prisma.VisitHandoverCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateInput = {
@@ -436,6 +440,7 @@ export type StaffUncheckedCreateInput = {
   handovers?: Prisma.VisitHandoverUncheckedCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryUncheckedCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUpdateInput = {
@@ -461,6 +466,7 @@ export type StaffUpdateInput = {
   handovers?: Prisma.VisitHandoverUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateInput = {
@@ -487,6 +493,7 @@ export type StaffUncheckedUpdateInput = {
   handovers?: Prisma.VisitHandoverUncheckedUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUncheckedUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffCreateManyInput = {
@@ -637,6 +644,22 @@ export type EnumStaffRoleFieldUpdateOperationsInput = {
 export type StaffUpdatelocationsInput = {
   set?: $Enums.CrmLocation[]
   push?: $Enums.CrmLocation | $Enums.CrmLocation[]
+}
+
+export type StaffCreateNestedOneWithoutRefreshTokensInput = {
+  create?: Prisma.XOR<Prisma.StaffCreateWithoutRefreshTokensInput, Prisma.StaffUncheckedCreateWithoutRefreshTokensInput>
+  connectOrCreate?: Prisma.StaffCreateOrConnectWithoutRefreshTokensInput
+  connect?: Prisma.StaffWhereUniqueInput
+}
+
+export type StaffUpdateOneWithoutRefreshTokensNestedInput = {
+  create?: Prisma.XOR<Prisma.StaffCreateWithoutRefreshTokensInput, Prisma.StaffUncheckedCreateWithoutRefreshTokensInput>
+  connectOrCreate?: Prisma.StaffCreateOrConnectWithoutRefreshTokensInput
+  upsert?: Prisma.StaffUpsertWithoutRefreshTokensInput
+  disconnect?: Prisma.StaffWhereInput | boolean
+  delete?: Prisma.StaffWhereInput | boolean
+  connect?: Prisma.StaffWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.StaffUpdateToOneWithWhereWithoutRefreshTokensInput, Prisma.StaffUpdateWithoutRefreshTokensInput>, Prisma.StaffUncheckedUpdateWithoutRefreshTokensInput>
 }
 
 export type StaffCreateNestedOneWithoutAuditLogsInput = {
@@ -797,6 +820,7 @@ export type StaffCreateWithoutReceivedVisitsInput = {
   workItems?: Prisma.VisitWorkItemCreateNestedManyWithoutMasterInput
   handovers?: Prisma.VisitHandoverCreateNestedManyWithoutIssuedByInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateWithoutReceivedVisitsInput = {
@@ -822,6 +846,7 @@ export type StaffUncheckedCreateWithoutReceivedVisitsInput = {
   workItems?: Prisma.VisitWorkItemUncheckedCreateNestedManyWithoutMasterInput
   handovers?: Prisma.VisitHandoverUncheckedCreateNestedManyWithoutIssuedByInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffCreateOrConnectWithoutReceivedVisitsInput = {
@@ -862,6 +887,7 @@ export type StaffUpdateWithoutReceivedVisitsInput = {
   workItems?: Prisma.VisitWorkItemUpdateManyWithoutMasterNestedInput
   handovers?: Prisma.VisitHandoverUpdateManyWithoutIssuedByNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateWithoutReceivedVisitsInput = {
@@ -887,6 +913,125 @@ export type StaffUncheckedUpdateWithoutReceivedVisitsInput = {
   workItems?: Prisma.VisitWorkItemUncheckedUpdateManyWithoutMasterNestedInput
   handovers?: Prisma.VisitHandoverUncheckedUpdateManyWithoutIssuedByNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedUpdateManyWithoutStaffNestedInput
+}
+
+export type StaffCreateWithoutRefreshTokensInput = {
+  login: string
+  passwordHash: string
+  fullName: string
+  role?: $Enums.StaffRole
+  locations?: Prisma.StaffCreatelocationsInput | $Enums.CrmLocation[]
+  blockedAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  geoConsentAt?: Date | string | null
+  regulationAckVersion?: number
+  regulationAckAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  auditLogs?: Prisma.StaffAuditLogCreateNestedManyWithoutStaffInput
+  visits?: Prisma.VisitStaffCreateNestedManyWithoutStaffInput
+  checkins?: Prisma.CheckinCreateNestedManyWithoutStaffInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutStaffInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutStaffInput
+  inspectionsReceived?: Prisma.VehicleInspectionCreateNestedManyWithoutReceivedByInput
+  workItems?: Prisma.VisitWorkItemCreateNestedManyWithoutMasterInput
+  handovers?: Prisma.VisitHandoverCreateNestedManyWithoutIssuedByInput
+  receivedVisits?: Prisma.VisitHistoryCreateNestedManyWithoutReceiverInput
+  payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutStaffInput
+}
+
+export type StaffUncheckedCreateWithoutRefreshTokensInput = {
+  id?: number
+  login: string
+  passwordHash: string
+  fullName: string
+  role?: $Enums.StaffRole
+  locations?: Prisma.StaffCreatelocationsInput | $Enums.CrmLocation[]
+  blockedAt?: Date | string | null
+  lastLoginAt?: Date | string | null
+  geoConsentAt?: Date | string | null
+  regulationAckVersion?: number
+  regulationAckAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  auditLogs?: Prisma.StaffAuditLogUncheckedCreateNestedManyWithoutStaffInput
+  visits?: Prisma.VisitStaffUncheckedCreateNestedManyWithoutStaffInput
+  checkins?: Prisma.CheckinUncheckedCreateNestedManyWithoutStaffInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutStaffInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutStaffInput
+  inspectionsReceived?: Prisma.VehicleInspectionUncheckedCreateNestedManyWithoutReceivedByInput
+  workItems?: Prisma.VisitWorkItemUncheckedCreateNestedManyWithoutMasterInput
+  handovers?: Prisma.VisitHandoverUncheckedCreateNestedManyWithoutIssuedByInput
+  receivedVisits?: Prisma.VisitHistoryUncheckedCreateNestedManyWithoutReceiverInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutStaffInput
+}
+
+export type StaffCreateOrConnectWithoutRefreshTokensInput = {
+  where: Prisma.StaffWhereUniqueInput
+  create: Prisma.XOR<Prisma.StaffCreateWithoutRefreshTokensInput, Prisma.StaffUncheckedCreateWithoutRefreshTokensInput>
+}
+
+export type StaffUpsertWithoutRefreshTokensInput = {
+  update: Prisma.XOR<Prisma.StaffUpdateWithoutRefreshTokensInput, Prisma.StaffUncheckedUpdateWithoutRefreshTokensInput>
+  create: Prisma.XOR<Prisma.StaffCreateWithoutRefreshTokensInput, Prisma.StaffUncheckedCreateWithoutRefreshTokensInput>
+  where?: Prisma.StaffWhereInput
+}
+
+export type StaffUpdateToOneWithWhereWithoutRefreshTokensInput = {
+  where?: Prisma.StaffWhereInput
+  data: Prisma.XOR<Prisma.StaffUpdateWithoutRefreshTokensInput, Prisma.StaffUncheckedUpdateWithoutRefreshTokensInput>
+}
+
+export type StaffUpdateWithoutRefreshTokensInput = {
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  locations?: Prisma.StaffUpdatelocationsInput | $Enums.CrmLocation[]
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  geoConsentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  regulationAckVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  regulationAckAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  auditLogs?: Prisma.StaffAuditLogUpdateManyWithoutStaffNestedInput
+  visits?: Prisma.VisitStaffUpdateManyWithoutStaffNestedInput
+  checkins?: Prisma.CheckinUpdateManyWithoutStaffNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutStaffNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutStaffNestedInput
+  inspectionsReceived?: Prisma.VehicleInspectionUpdateManyWithoutReceivedByNestedInput
+  workItems?: Prisma.VisitWorkItemUpdateManyWithoutMasterNestedInput
+  handovers?: Prisma.VisitHandoverUpdateManyWithoutIssuedByNestedInput
+  receivedVisits?: Prisma.VisitHistoryUpdateManyWithoutReceiverNestedInput
+  payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutStaffNestedInput
+}
+
+export type StaffUncheckedUpdateWithoutRefreshTokensInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  login?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumStaffRoleFieldUpdateOperationsInput | $Enums.StaffRole
+  locations?: Prisma.StaffUpdatelocationsInput | $Enums.CrmLocation[]
+  blockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  geoConsentAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  regulationAckVersion?: Prisma.IntFieldUpdateOperationsInput | number
+  regulationAckAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  auditLogs?: Prisma.StaffAuditLogUncheckedUpdateManyWithoutStaffNestedInput
+  visits?: Prisma.VisitStaffUncheckedUpdateManyWithoutStaffNestedInput
+  checkins?: Prisma.CheckinUncheckedUpdateManyWithoutStaffNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutStaffNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutStaffNestedInput
+  inspectionsReceived?: Prisma.VehicleInspectionUncheckedUpdateManyWithoutReceivedByNestedInput
+  workItems?: Prisma.VisitWorkItemUncheckedUpdateManyWithoutMasterNestedInput
+  handovers?: Prisma.VisitHandoverUncheckedUpdateManyWithoutIssuedByNestedInput
+  receivedVisits?: Prisma.VisitHistoryUncheckedUpdateManyWithoutReceiverNestedInput
+  payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffCreateWithoutAuditLogsInput = {
@@ -911,6 +1056,7 @@ export type StaffCreateWithoutAuditLogsInput = {
   handovers?: Prisma.VisitHandoverCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateWithoutAuditLogsInput = {
@@ -936,6 +1082,7 @@ export type StaffUncheckedCreateWithoutAuditLogsInput = {
   handovers?: Prisma.VisitHandoverUncheckedCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryUncheckedCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffCreateOrConnectWithoutAuditLogsInput = {
@@ -976,6 +1123,7 @@ export type StaffUpdateWithoutAuditLogsInput = {
   handovers?: Prisma.VisitHandoverUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateWithoutAuditLogsInput = {
@@ -1001,6 +1149,7 @@ export type StaffUncheckedUpdateWithoutAuditLogsInput = {
   handovers?: Prisma.VisitHandoverUncheckedUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUncheckedUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffCreateWithoutVisitsInput = {
@@ -1025,6 +1174,7 @@ export type StaffCreateWithoutVisitsInput = {
   handovers?: Prisma.VisitHandoverCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateWithoutVisitsInput = {
@@ -1050,6 +1200,7 @@ export type StaffUncheckedCreateWithoutVisitsInput = {
   handovers?: Prisma.VisitHandoverUncheckedCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryUncheckedCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffCreateOrConnectWithoutVisitsInput = {
@@ -1090,6 +1241,7 @@ export type StaffUpdateWithoutVisitsInput = {
   handovers?: Prisma.VisitHandoverUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateWithoutVisitsInput = {
@@ -1115,6 +1267,7 @@ export type StaffUncheckedUpdateWithoutVisitsInput = {
   handovers?: Prisma.VisitHandoverUncheckedUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUncheckedUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffCreateWithoutCheckinsInput = {
@@ -1139,6 +1292,7 @@ export type StaffCreateWithoutCheckinsInput = {
   handovers?: Prisma.VisitHandoverCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateWithoutCheckinsInput = {
@@ -1164,6 +1318,7 @@ export type StaffUncheckedCreateWithoutCheckinsInput = {
   handovers?: Prisma.VisitHandoverUncheckedCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryUncheckedCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffCreateOrConnectWithoutCheckinsInput = {
@@ -1204,6 +1359,7 @@ export type StaffUpdateWithoutCheckinsInput = {
   handovers?: Prisma.VisitHandoverUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateWithoutCheckinsInput = {
@@ -1229,6 +1385,7 @@ export type StaffUncheckedUpdateWithoutCheckinsInput = {
   handovers?: Prisma.VisitHandoverUncheckedUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUncheckedUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffCreateWithoutTasksInput = {
@@ -1253,6 +1410,7 @@ export type StaffCreateWithoutTasksInput = {
   handovers?: Prisma.VisitHandoverCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateWithoutTasksInput = {
@@ -1278,6 +1436,7 @@ export type StaffUncheckedCreateWithoutTasksInput = {
   handovers?: Prisma.VisitHandoverUncheckedCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryUncheckedCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffCreateOrConnectWithoutTasksInput = {
@@ -1318,6 +1477,7 @@ export type StaffUpdateWithoutTasksInput = {
   handovers?: Prisma.VisitHandoverUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateWithoutTasksInput = {
@@ -1343,6 +1503,7 @@ export type StaffUncheckedUpdateWithoutTasksInput = {
   handovers?: Prisma.VisitHandoverUncheckedUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUncheckedUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffCreateWithoutNotificationsInput = {
@@ -1367,6 +1528,7 @@ export type StaffCreateWithoutNotificationsInput = {
   handovers?: Prisma.VisitHandoverCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateWithoutNotificationsInput = {
@@ -1392,6 +1554,7 @@ export type StaffUncheckedCreateWithoutNotificationsInput = {
   handovers?: Prisma.VisitHandoverUncheckedCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryUncheckedCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffCreateOrConnectWithoutNotificationsInput = {
@@ -1432,6 +1595,7 @@ export type StaffUpdateWithoutNotificationsInput = {
   handovers?: Prisma.VisitHandoverUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateWithoutNotificationsInput = {
@@ -1457,6 +1621,7 @@ export type StaffUncheckedUpdateWithoutNotificationsInput = {
   handovers?: Prisma.VisitHandoverUncheckedUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUncheckedUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffCreateWithoutInspectionsReceivedInput = {
@@ -1481,6 +1646,7 @@ export type StaffCreateWithoutInspectionsReceivedInput = {
   handovers?: Prisma.VisitHandoverCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateWithoutInspectionsReceivedInput = {
@@ -1506,6 +1672,7 @@ export type StaffUncheckedCreateWithoutInspectionsReceivedInput = {
   handovers?: Prisma.VisitHandoverUncheckedCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryUncheckedCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffCreateOrConnectWithoutInspectionsReceivedInput = {
@@ -1546,6 +1713,7 @@ export type StaffUpdateWithoutInspectionsReceivedInput = {
   handovers?: Prisma.VisitHandoverUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateWithoutInspectionsReceivedInput = {
@@ -1571,6 +1739,7 @@ export type StaffUncheckedUpdateWithoutInspectionsReceivedInput = {
   handovers?: Prisma.VisitHandoverUncheckedUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUncheckedUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffCreateWithoutWorkItemsInput = {
@@ -1595,6 +1764,7 @@ export type StaffCreateWithoutWorkItemsInput = {
   handovers?: Prisma.VisitHandoverCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateWithoutWorkItemsInput = {
@@ -1620,6 +1790,7 @@ export type StaffUncheckedCreateWithoutWorkItemsInput = {
   handovers?: Prisma.VisitHandoverUncheckedCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryUncheckedCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffCreateOrConnectWithoutWorkItemsInput = {
@@ -1660,6 +1831,7 @@ export type StaffUpdateWithoutWorkItemsInput = {
   handovers?: Prisma.VisitHandoverUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateWithoutWorkItemsInput = {
@@ -1685,6 +1857,7 @@ export type StaffUncheckedUpdateWithoutWorkItemsInput = {
   handovers?: Prisma.VisitHandoverUncheckedUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUncheckedUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffCreateWithoutHandoversInput = {
@@ -1709,6 +1882,7 @@ export type StaffCreateWithoutHandoversInput = {
   workItems?: Prisma.VisitWorkItemCreateNestedManyWithoutMasterInput
   receivedVisits?: Prisma.VisitHistoryCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateWithoutHandoversInput = {
@@ -1734,6 +1908,7 @@ export type StaffUncheckedCreateWithoutHandoversInput = {
   workItems?: Prisma.VisitWorkItemUncheckedCreateNestedManyWithoutMasterInput
   receivedVisits?: Prisma.VisitHistoryUncheckedCreateNestedManyWithoutReceiverInput
   payrollEntries?: Prisma.PayrollEntryUncheckedCreateNestedManyWithoutStaffInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffCreateOrConnectWithoutHandoversInput = {
@@ -1774,6 +1949,7 @@ export type StaffUpdateWithoutHandoversInput = {
   workItems?: Prisma.VisitWorkItemUpdateManyWithoutMasterNestedInput
   receivedVisits?: Prisma.VisitHistoryUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateWithoutHandoversInput = {
@@ -1799,6 +1975,7 @@ export type StaffUncheckedUpdateWithoutHandoversInput = {
   workItems?: Prisma.VisitWorkItemUncheckedUpdateManyWithoutMasterNestedInput
   receivedVisits?: Prisma.VisitHistoryUncheckedUpdateManyWithoutReceiverNestedInput
   payrollEntries?: Prisma.PayrollEntryUncheckedUpdateManyWithoutStaffNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffCreateWithoutPayrollEntriesInput = {
@@ -1823,6 +2000,7 @@ export type StaffCreateWithoutPayrollEntriesInput = {
   workItems?: Prisma.VisitWorkItemCreateNestedManyWithoutMasterInput
   handovers?: Prisma.VisitHandoverCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryCreateNestedManyWithoutReceiverInput
+  refreshTokens?: Prisma.StaffRefreshTokenCreateNestedManyWithoutStaffInput
 }
 
 export type StaffUncheckedCreateWithoutPayrollEntriesInput = {
@@ -1848,6 +2026,7 @@ export type StaffUncheckedCreateWithoutPayrollEntriesInput = {
   workItems?: Prisma.VisitWorkItemUncheckedCreateNestedManyWithoutMasterInput
   handovers?: Prisma.VisitHandoverUncheckedCreateNestedManyWithoutIssuedByInput
   receivedVisits?: Prisma.VisitHistoryUncheckedCreateNestedManyWithoutReceiverInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedCreateNestedManyWithoutStaffInput
 }
 
 export type StaffCreateOrConnectWithoutPayrollEntriesInput = {
@@ -1888,6 +2067,7 @@ export type StaffUpdateWithoutPayrollEntriesInput = {
   workItems?: Prisma.VisitWorkItemUpdateManyWithoutMasterNestedInput
   handovers?: Prisma.VisitHandoverUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUpdateManyWithoutReceiverNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUpdateManyWithoutStaffNestedInput
 }
 
 export type StaffUncheckedUpdateWithoutPayrollEntriesInput = {
@@ -1913,6 +2093,7 @@ export type StaffUncheckedUpdateWithoutPayrollEntriesInput = {
   workItems?: Prisma.VisitWorkItemUncheckedUpdateManyWithoutMasterNestedInput
   handovers?: Prisma.VisitHandoverUncheckedUpdateManyWithoutIssuedByNestedInput
   receivedVisits?: Prisma.VisitHistoryUncheckedUpdateManyWithoutReceiverNestedInput
+  refreshTokens?: Prisma.StaffRefreshTokenUncheckedUpdateManyWithoutStaffNestedInput
 }
 
 
@@ -1931,6 +2112,7 @@ export type StaffCountOutputType = {
   handovers: number
   receivedVisits: number
   payrollEntries: number
+  refreshTokens: number
 }
 
 export type StaffCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1944,6 +2126,7 @@ export type StaffCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.
   handovers?: boolean | StaffCountOutputTypeCountHandoversArgs
   receivedVisits?: boolean | StaffCountOutputTypeCountReceivedVisitsArgs
   payrollEntries?: boolean | StaffCountOutputTypeCountPayrollEntriesArgs
+  refreshTokens?: boolean | StaffCountOutputTypeCountRefreshTokensArgs
 }
 
 /**
@@ -2026,6 +2209,13 @@ export type StaffCountOutputTypeCountPayrollEntriesArgs<ExtArgs extends runtime.
   where?: Prisma.PayrollEntryWhereInput
 }
 
+/**
+ * StaffCountOutputType without action
+ */
+export type StaffCountOutputTypeCountRefreshTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StaffRefreshTokenWhereInput
+}
+
 
 export type StaffSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2051,6 +2241,7 @@ export type StaffSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   handovers?: boolean | Prisma.Staff$handoversArgs<ExtArgs>
   receivedVisits?: boolean | Prisma.Staff$receivedVisitsArgs<ExtArgs>
   payrollEntries?: boolean | Prisma.Staff$payrollEntriesArgs<ExtArgs>
+  refreshTokens?: boolean | Prisma.Staff$refreshTokensArgs<ExtArgs>
   _count?: boolean | Prisma.StaffCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["staff"]>
 
@@ -2114,6 +2305,7 @@ export type StaffInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   handovers?: boolean | Prisma.Staff$handoversArgs<ExtArgs>
   receivedVisits?: boolean | Prisma.Staff$receivedVisitsArgs<ExtArgs>
   payrollEntries?: boolean | Prisma.Staff$payrollEntriesArgs<ExtArgs>
+  refreshTokens?: boolean | Prisma.Staff$refreshTokensArgs<ExtArgs>
   _count?: boolean | Prisma.StaffCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type StaffIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2132,6 +2324,7 @@ export type $StaffPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     handovers: Prisma.$VisitHandoverPayload<ExtArgs>[]
     receivedVisits: Prisma.$VisitHistoryPayload<ExtArgs>[]
     payrollEntries: Prisma.$PayrollEntryPayload<ExtArgs>[]
+    refreshTokens: Prisma.$StaffRefreshTokenPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -2560,6 +2753,7 @@ export interface Prisma__StaffClient<T, Null = never, ExtArgs extends runtime.Ty
   handovers<T extends Prisma.Staff$handoversArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Staff$handoversArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VisitHandoverPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   receivedVisits<T extends Prisma.Staff$receivedVisitsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Staff$receivedVisitsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VisitHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payrollEntries<T extends Prisma.Staff$payrollEntriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Staff$payrollEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PayrollEntryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  refreshTokens<T extends Prisma.Staff$refreshTokensArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Staff$refreshTokensArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StaffRefreshTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3232,6 +3426,30 @@ export type Staff$payrollEntriesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.PayrollEntryScalarFieldEnum | Prisma.PayrollEntryScalarFieldEnum[]
+}
+
+/**
+ * Staff.refreshTokens
+ */
+export type Staff$refreshTokensArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StaffRefreshToken
+   */
+  select?: Prisma.StaffRefreshTokenSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StaffRefreshToken
+   */
+  omit?: Prisma.StaffRefreshTokenOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StaffRefreshTokenInclude<ExtArgs> | null
+  where?: Prisma.StaffRefreshTokenWhereInput
+  orderBy?: Prisma.StaffRefreshTokenOrderByWithRelationInput | Prisma.StaffRefreshTokenOrderByWithRelationInput[]
+  cursor?: Prisma.StaffRefreshTokenWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StaffRefreshTokenScalarFieldEnum | Prisma.StaffRefreshTokenScalarFieldEnum[]
 }
 
 /**

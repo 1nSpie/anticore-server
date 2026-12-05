@@ -428,6 +428,7 @@ export const ModelName = {
   SmsLog: 'SmsLog',
   CrmDayLimit: 'CrmDayLimit',
   Staff: 'Staff',
+  StaffRefreshToken: 'StaffRefreshToken',
   StaffAuditLog: 'StaffAuditLog',
   VisitStaff: 'VisitStaff',
   Checkin: 'Checkin',
@@ -473,7 +474,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "brand" | "car" | "bodyTypePrice" | "blogPost" | "blogCategory" | "blogTag" | "work" | "workCategory" | "workService" | "workImage" | "pendingRegistration" | "cabinetUser" | "clientVehicle" | "userRefreshToken" | "smsCode" | "userDocument" | "serviceType" | "siteLead" | "visitHistory" | "pendingReviewSms" | "paymentHistory" | "notificationSettings" | "adminAuditLog" | "crmAdmin" | "smsTemplate" | "companySettings" | "organization" | "branch" | "smsLog" | "crmDayLimit" | "staff" | "staffAuditLog" | "visitStaff" | "checkin" | "task" | "regulationState" | "regSection" | "regArticle" | "regAttachment" | "notification" | "taskPhoto" | "vehicleInspection" | "inspectionMark" | "visitPhoto" | "documentCounter" | "document" | "documentVersion" | "serviceCategory" | "serviceOptionGroup" | "serviceOption" | "visitWorkItem" | "visitHandover" | "payrollSettings" | "payrollBonusType" | "payrollEntry" | "payrollBonus" | "cashEntry" | "stockItem" | "stockMovement" | "adminNotification" | "pushSubscription"
+    modelProps: "brand" | "car" | "bodyTypePrice" | "blogPost" | "blogCategory" | "blogTag" | "work" | "workCategory" | "workService" | "workImage" | "pendingRegistration" | "cabinetUser" | "clientVehicle" | "userRefreshToken" | "smsCode" | "userDocument" | "serviceType" | "siteLead" | "visitHistory" | "pendingReviewSms" | "paymentHistory" | "notificationSettings" | "adminAuditLog" | "crmAdmin" | "smsTemplate" | "companySettings" | "organization" | "branch" | "smsLog" | "crmDayLimit" | "staff" | "staffRefreshToken" | "staffAuditLog" | "visitStaff" | "checkin" | "task" | "regulationState" | "regSection" | "regArticle" | "regAttachment" | "notification" | "taskPhoto" | "vehicleInspection" | "inspectionMark" | "visitPhoto" | "documentCounter" | "document" | "documentVersion" | "serviceCategory" | "serviceOptionGroup" | "serviceOption" | "visitWorkItem" | "visitHandover" | "payrollSettings" | "payrollBonusType" | "payrollEntry" | "payrollBonus" | "cashEntry" | "stockItem" | "stockMovement" | "adminNotification" | "pushSubscription"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -2768,6 +2769,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.StaffCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.StaffCountAggregateOutputType> | number
+        }
+      }
+    }
+    StaffRefreshToken: {
+      payload: Prisma.$StaffRefreshTokenPayload<ExtArgs>
+      fields: Prisma.StaffRefreshTokenFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StaffRefreshTokenFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRefreshTokenPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StaffRefreshTokenFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRefreshTokenPayload>
+        }
+        findFirst: {
+          args: Prisma.StaffRefreshTokenFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRefreshTokenPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StaffRefreshTokenFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRefreshTokenPayload>
+        }
+        findMany: {
+          args: Prisma.StaffRefreshTokenFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRefreshTokenPayload>[]
+        }
+        create: {
+          args: Prisma.StaffRefreshTokenCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRefreshTokenPayload>
+        }
+        createMany: {
+          args: Prisma.StaffRefreshTokenCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StaffRefreshTokenCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRefreshTokenPayload>[]
+        }
+        delete: {
+          args: Prisma.StaffRefreshTokenDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRefreshTokenPayload>
+        }
+        update: {
+          args: Prisma.StaffRefreshTokenUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRefreshTokenPayload>
+        }
+        deleteMany: {
+          args: Prisma.StaffRefreshTokenDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StaffRefreshTokenUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StaffRefreshTokenUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRefreshTokenPayload>[]
+        }
+        upsert: {
+          args: Prisma.StaffRefreshTokenUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StaffRefreshTokenPayload>
+        }
+        aggregate: {
+          args: Prisma.StaffRefreshTokenAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStaffRefreshToken>
+        }
+        groupBy: {
+          args: Prisma.StaffRefreshTokenGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffRefreshTokenGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StaffRefreshTokenCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StaffRefreshTokenCountAggregateOutputType> | number
         }
       }
     }
@@ -5458,6 +5533,18 @@ export const StaffScalarFieldEnum = {
 export type StaffScalarFieldEnum = (typeof StaffScalarFieldEnum)[keyof typeof StaffScalarFieldEnum]
 
 
+export const StaffRefreshTokenScalarFieldEnum = {
+  id: 'id',
+  tokenHash: 'tokenHash',
+  subject: 'subject',
+  staffId: 'staffId',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type StaffRefreshTokenScalarFieldEnum = (typeof StaffRefreshTokenScalarFieldEnum)[keyof typeof StaffRefreshTokenScalarFieldEnum]
+
+
 export const StaffAuditLogScalarFieldEnum = {
   id: 'id',
   staffId: 'staffId',
@@ -6553,6 +6640,7 @@ export type GlobalOmitConfig = {
   smsLog?: Prisma.SmsLogOmit
   crmDayLimit?: Prisma.CrmDayLimitOmit
   staff?: Prisma.StaffOmit
+  staffRefreshToken?: Prisma.StaffRefreshTokenOmit
   staffAuditLog?: Prisma.StaffAuditLogOmit
   visitStaff?: Prisma.VisitStaffOmit
   checkin?: Prisma.CheckinOmit

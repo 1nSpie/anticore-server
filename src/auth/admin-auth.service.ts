@@ -23,6 +23,9 @@ export function staffIdFromSubject(sub: string): number | null {
 }
 export const ADMIN_JWT_ISSUER = 'anticore-server';
 
+/** Долгий access для PWA; refresh-сессия всё равно остаётся основным механизмом продления. */
+export const ADMIN_ACCESS_TTL = process.env.ADMIN_ACCESS_TTL?.trim() || '30d';
+
 function safeEqual(a: string, b: string): boolean {
   const ab = Buffer.from(a);
   const bb = Buffer.from(b);
@@ -66,7 +69,7 @@ export class AdminAuthService {
     };
 
     return jwt.sign(payload, this.requireSecret(), {
-      expiresIn: '12h',
+      expiresIn: ADMIN_ACCESS_TTL as jwt.SignOptions["expiresIn"],
       audience: ADMIN_JWT_AUDIENCE,
       issuer: ADMIN_JWT_ISSUER,
     });

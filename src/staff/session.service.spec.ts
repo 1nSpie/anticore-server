@@ -37,7 +37,15 @@ describe("SessionService — единый вход и «кто я»", () => {
       }),
     } as unknown as StaffAuthService;
     audit = { log: jest.fn(async () => undefined) };
-    prisma = { staff: { findUnique: jest.fn(async ({ where }) => staffRows[where.id] ?? null) } };
+    prisma = {
+      staff: { findUnique: jest.fn(async ({ where }) => staffRows[where.id] ?? null) },
+      staffRefreshToken: {
+        create: jest.fn(async ({ data }) => ({ id: "refresh-1", ...data })),
+        delete: jest.fn(async () => undefined),
+        deleteMany: jest.fn(async () => undefined),
+        findUnique: jest.fn(async () => null),
+      },
+    };
     svc = new SessionService(adminAuth, staffAuth, staffTokens, audit, prisma);
   });
 

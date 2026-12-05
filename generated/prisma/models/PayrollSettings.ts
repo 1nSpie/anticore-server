@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model PayrollSettings
- * Единственная строка (id = 1): базовые ставки за заказ, в рублях. Начисление копирует ставку на момент назначения.
+ * Единственная строка (id = 1): базовые ставки за заказ в процентах от стоимости заказа.
  */
 export type PayrollSettingsModel = runtime.Types.Result.DefaultSelection<Prisma.$PayrollSettingsPayload>
 
@@ -376,6 +376,9 @@ export type $PayrollSettingsPayload<ExtArgs extends runtime.Types.Extensions.Int
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
+    /**
+     * Суффикс Rub исторический: значения хранятся как целые проценты.
+     */
     masterBaseRub: number
     receiverBaseRub: number
     updatedAt: Date
