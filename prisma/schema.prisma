@@ -1144,9 +1144,10 @@ enum PayrollRole {
   RECEIVER
 }
 
-/// Единственная строка (id = 1): базовые ставки за заказ, в рублях. Начисление копирует ставку на момент назначения.
+/// Единственная строка (id = 1): базовые ставки за заказ в процентах от стоимости заказа.
 model PayrollSettings {
   id              Int      @id @default(1)
+  /// Суффикс Rub исторический: значения хранятся как целые проценты.
   masterBaseRub   Int      @default(0)
   receiverBaseRub Int      @default(0)
   updatedAt       DateTime @updatedAt

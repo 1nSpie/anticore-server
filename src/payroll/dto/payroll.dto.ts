@@ -6,11 +6,11 @@ const trim = ({ value }: { value: unknown }) => (typeof value === "string" ? val
 const MAX_RUB = 10_000_000;
 
 export class UpdatePayrollSettingsDto {
-  @IsInt() @Min(0) @Max(MAX_RUB)
-  masterBaseRub: number;
+  @IsInt() @Min(0) @Max(100)
+  masterBasePercent: number;
 
-  @IsInt() @Min(0) @Max(MAX_RUB)
-  receiverBaseRub: number;
+  @IsInt() @Min(0) @Max(100)
+  receiverBasePercent: number;
 }
 
 export class CreateBonusTypeDto {
