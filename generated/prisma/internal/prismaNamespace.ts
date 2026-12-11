@@ -5870,6 +5870,7 @@ export type PayrollSettingsScalarFieldEnum = (typeof PayrollSettingsScalarFieldE
 export const PayrollBonusTypeScalarFieldEnum = {
   id: 'id',
   title: 'title',
+  percent: 'percent',
   amountRub: 'amountRub',
   role: 'role',
   active: 'active',
@@ -5886,6 +5887,7 @@ export const PayrollEntryScalarFieldEnum = {
   staffId: 'staffId',
   staffName: 'staffName',
   role: 'role',
+  priceRub: 'priceRub',
   baseRub: 'baseRub',
   accruedAt: 'accruedAt',
   createdAt: 'createdAt'
@@ -5899,6 +5901,7 @@ export const PayrollBonusScalarFieldEnum = {
   entryId: 'entryId',
   typeId: 'typeId',
   title: 'title',
+  percent: 'percent',
   amountRub: 'amountRub',
   grantedBy: 'grantedBy',
   createdAt: 'createdAt'

@@ -1172,11 +1172,12 @@ model PayrollSettings {
   @@map("payroll_settings")
 }
 
-/// Справочник доп. выплат («Чистота», «Отзыв» …): сумма и для кого применяется.
+/// Справочник доп. выплат («Чистота», «Отзыв» …): процент от стоимости авто и для кого применяется.
 model PayrollBonusType {
   id        Int         @id @default(autoincrement())
   title     String      @db.VarChar(80)
-  amountRub Int
+  percent   Float       @default(0)
+  amountRub Int         @default(0)
   role      PayrollRole
   active    Boolean     @default(true)
   sortOrder Int         @default(0)
@@ -1195,6 +1196,7 @@ model PayrollEntry {
   staffId   Int?
   staffName String      @db.VarChar(120)
   role      PayrollRole
+  priceRub  Int         @default(0)
   baseRub   Int
   accruedAt DateTime?
   createdAt DateTime    @default(now())
@@ -1208,12 +1210,13 @@ model PayrollEntry {
   @@map("payroll_entries")
 }
 
-/// Доп. выплата, отмеченная управляющим; название и сумма копируются из справочника.
+/// Доп. выплата, отмеченная управляющим; процент и сумма копируются из справочника.
 model PayrollBonus {
   id        Int      @id @default(autoincrement())
   entryId   Int
   typeId    Int?
   title     String   @db.VarChar(80)
+  percent   Float    @default(0)
   amountRub Int
   grantedBy String   @db.VarChar(64)
   createdAt DateTime @default(now())

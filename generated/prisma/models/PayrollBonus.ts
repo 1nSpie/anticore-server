@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model PayrollBonus
- * Доп. выплата, отмеченная управляющим; название и сумма копируются из справочника.
+ * Доп. выплата, отмеченная управляющим; процент и сумма копируются из справочника.
  */
 export type PayrollBonusModel = runtime.Types.Result.DefaultSelection<Prisma.$PayrollBonusPayload>
 
@@ -30,6 +30,7 @@ export type PayrollBonusAvgAggregateOutputType = {
   id: number | null
   entryId: number | null
   typeId: number | null
+  percent: number | null
   amountRub: number | null
 }
 
@@ -37,6 +38,7 @@ export type PayrollBonusSumAggregateOutputType = {
   id: number | null
   entryId: number | null
   typeId: number | null
+  percent: number | null
   amountRub: number | null
 }
 
@@ -45,6 +47,7 @@ export type PayrollBonusMinAggregateOutputType = {
   entryId: number | null
   typeId: number | null
   title: string | null
+  percent: number | null
   amountRub: number | null
   grantedBy: string | null
   createdAt: Date | null
@@ -55,6 +58,7 @@ export type PayrollBonusMaxAggregateOutputType = {
   entryId: number | null
   typeId: number | null
   title: string | null
+  percent: number | null
   amountRub: number | null
   grantedBy: string | null
   createdAt: Date | null
@@ -65,6 +69,7 @@ export type PayrollBonusCountAggregateOutputType = {
   entryId: number
   typeId: number
   title: number
+  percent: number
   amountRub: number
   grantedBy: number
   createdAt: number
@@ -76,6 +81,7 @@ export type PayrollBonusAvgAggregateInputType = {
   id?: true
   entryId?: true
   typeId?: true
+  percent?: true
   amountRub?: true
 }
 
@@ -83,6 +89,7 @@ export type PayrollBonusSumAggregateInputType = {
   id?: true
   entryId?: true
   typeId?: true
+  percent?: true
   amountRub?: true
 }
 
@@ -91,6 +98,7 @@ export type PayrollBonusMinAggregateInputType = {
   entryId?: true
   typeId?: true
   title?: true
+  percent?: true
   amountRub?: true
   grantedBy?: true
   createdAt?: true
@@ -101,6 +109,7 @@ export type PayrollBonusMaxAggregateInputType = {
   entryId?: true
   typeId?: true
   title?: true
+  percent?: true
   amountRub?: true
   grantedBy?: true
   createdAt?: true
@@ -111,6 +120,7 @@ export type PayrollBonusCountAggregateInputType = {
   entryId?: true
   typeId?: true
   title?: true
+  percent?: true
   amountRub?: true
   grantedBy?: true
   createdAt?: true
@@ -208,6 +218,7 @@ export type PayrollBonusGroupByOutputType = {
   entryId: number
   typeId: number | null
   title: string
+  percent: number
   amountRub: number
   grantedBy: string
   createdAt: Date
@@ -241,6 +252,7 @@ export type PayrollBonusWhereInput = {
   entryId?: Prisma.IntFilter<"PayrollBonus"> | number
   typeId?: Prisma.IntNullableFilter<"PayrollBonus"> | number | null
   title?: Prisma.StringFilter<"PayrollBonus"> | string
+  percent?: Prisma.FloatFilter<"PayrollBonus"> | number
   amountRub?: Prisma.IntFilter<"PayrollBonus"> | number
   grantedBy?: Prisma.StringFilter<"PayrollBonus"> | string
   createdAt?: Prisma.DateTimeFilter<"PayrollBonus"> | Date | string
@@ -253,6 +265,7 @@ export type PayrollBonusOrderByWithRelationInput = {
   entryId?: Prisma.SortOrder
   typeId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   grantedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -269,6 +282,7 @@ export type PayrollBonusWhereUniqueInput = Prisma.AtLeast<{
   entryId?: Prisma.IntFilter<"PayrollBonus"> | number
   typeId?: Prisma.IntNullableFilter<"PayrollBonus"> | number | null
   title?: Prisma.StringFilter<"PayrollBonus"> | string
+  percent?: Prisma.FloatFilter<"PayrollBonus"> | number
   amountRub?: Prisma.IntFilter<"PayrollBonus"> | number
   grantedBy?: Prisma.StringFilter<"PayrollBonus"> | string
   createdAt?: Prisma.DateTimeFilter<"PayrollBonus"> | Date | string
@@ -281,6 +295,7 @@ export type PayrollBonusOrderByWithAggregationInput = {
   entryId?: Prisma.SortOrder
   typeId?: Prisma.SortOrderInput | Prisma.SortOrder
   title?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   grantedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -299,6 +314,7 @@ export type PayrollBonusScalarWhereWithAggregatesInput = {
   entryId?: Prisma.IntWithAggregatesFilter<"PayrollBonus"> | number
   typeId?: Prisma.IntNullableWithAggregatesFilter<"PayrollBonus"> | number | null
   title?: Prisma.StringWithAggregatesFilter<"PayrollBonus"> | string
+  percent?: Prisma.FloatWithAggregatesFilter<"PayrollBonus"> | number
   amountRub?: Prisma.IntWithAggregatesFilter<"PayrollBonus"> | number
   grantedBy?: Prisma.StringWithAggregatesFilter<"PayrollBonus"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PayrollBonus"> | Date | string
@@ -306,6 +322,7 @@ export type PayrollBonusScalarWhereWithAggregatesInput = {
 
 export type PayrollBonusCreateInput = {
   title: string
+  percent?: number
   amountRub: number
   grantedBy: string
   createdAt?: Date | string
@@ -318,6 +335,7 @@ export type PayrollBonusUncheckedCreateInput = {
   entryId: number
   typeId?: number | null
   title: string
+  percent?: number
   amountRub: number
   grantedBy: string
   createdAt?: Date | string
@@ -325,6 +343,7 @@ export type PayrollBonusUncheckedCreateInput = {
 
 export type PayrollBonusUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   grantedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -337,6 +356,7 @@ export type PayrollBonusUncheckedUpdateInput = {
   entryId?: Prisma.IntFieldUpdateOperationsInput | number
   typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   grantedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -347,6 +367,7 @@ export type PayrollBonusCreateManyInput = {
   entryId: number
   typeId?: number | null
   title: string
+  percent?: number
   amountRub: number
   grantedBy: string
   createdAt?: Date | string
@@ -354,6 +375,7 @@ export type PayrollBonusCreateManyInput = {
 
 export type PayrollBonusUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   grantedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -364,6 +386,7 @@ export type PayrollBonusUncheckedUpdateManyInput = {
   entryId?: Prisma.IntFieldUpdateOperationsInput | number
   typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   grantedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -389,6 +412,7 @@ export type PayrollBonusCountOrderByAggregateInput = {
   entryId?: Prisma.SortOrder
   typeId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   grantedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -398,6 +422,7 @@ export type PayrollBonusAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   entryId?: Prisma.SortOrder
   typeId?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
 }
 
@@ -406,6 +431,7 @@ export type PayrollBonusMaxOrderByAggregateInput = {
   entryId?: Prisma.SortOrder
   typeId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   grantedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -416,6 +442,7 @@ export type PayrollBonusMinOrderByAggregateInput = {
   entryId?: Prisma.SortOrder
   typeId?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   grantedBy?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -425,6 +452,7 @@ export type PayrollBonusSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   entryId?: Prisma.SortOrder
   typeId?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
 }
 
@@ -514,6 +542,7 @@ export type PayrollBonusUncheckedUpdateManyWithoutEntryNestedInput = {
 
 export type PayrollBonusCreateWithoutTypeInput = {
   title: string
+  percent?: number
   amountRub: number
   grantedBy: string
   createdAt?: Date | string
@@ -524,6 +553,7 @@ export type PayrollBonusUncheckedCreateWithoutTypeInput = {
   id?: number
   entryId: number
   title: string
+  percent?: number
   amountRub: number
   grantedBy: string
   createdAt?: Date | string
@@ -563,6 +593,7 @@ export type PayrollBonusScalarWhereInput = {
   entryId?: Prisma.IntFilter<"PayrollBonus"> | number
   typeId?: Prisma.IntNullableFilter<"PayrollBonus"> | number | null
   title?: Prisma.StringFilter<"PayrollBonus"> | string
+  percent?: Prisma.FloatFilter<"PayrollBonus"> | number
   amountRub?: Prisma.IntFilter<"PayrollBonus"> | number
   grantedBy?: Prisma.StringFilter<"PayrollBonus"> | string
   createdAt?: Prisma.DateTimeFilter<"PayrollBonus"> | Date | string
@@ -570,6 +601,7 @@ export type PayrollBonusScalarWhereInput = {
 
 export type PayrollBonusCreateWithoutEntryInput = {
   title: string
+  percent?: number
   amountRub: number
   grantedBy: string
   createdAt?: Date | string
@@ -580,6 +612,7 @@ export type PayrollBonusUncheckedCreateWithoutEntryInput = {
   id?: number
   typeId?: number | null
   title: string
+  percent?: number
   amountRub: number
   grantedBy: string
   createdAt?: Date | string
@@ -615,6 +648,7 @@ export type PayrollBonusCreateManyTypeInput = {
   id?: number
   entryId: number
   title: string
+  percent?: number
   amountRub: number
   grantedBy: string
   createdAt?: Date | string
@@ -622,6 +656,7 @@ export type PayrollBonusCreateManyTypeInput = {
 
 export type PayrollBonusUpdateWithoutTypeInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   grantedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -632,6 +667,7 @@ export type PayrollBonusUncheckedUpdateWithoutTypeInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   entryId?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   grantedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -641,6 +677,7 @@ export type PayrollBonusUncheckedUpdateManyWithoutTypeInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   entryId?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   grantedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -650,6 +687,7 @@ export type PayrollBonusCreateManyEntryInput = {
   id?: number
   typeId?: number | null
   title: string
+  percent?: number
   amountRub: number
   grantedBy: string
   createdAt?: Date | string
@@ -657,6 +695,7 @@ export type PayrollBonusCreateManyEntryInput = {
 
 export type PayrollBonusUpdateWithoutEntryInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   grantedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -667,6 +706,7 @@ export type PayrollBonusUncheckedUpdateWithoutEntryInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   grantedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -676,6 +716,7 @@ export type PayrollBonusUncheckedUpdateManyWithoutEntryInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   typeId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   grantedBy?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -688,6 +729,7 @@ export type PayrollBonusSelect<ExtArgs extends runtime.Types.Extensions.Internal
   entryId?: boolean
   typeId?: boolean
   title?: boolean
+  percent?: boolean
   amountRub?: boolean
   grantedBy?: boolean
   createdAt?: boolean
@@ -700,6 +742,7 @@ export type PayrollBonusSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   entryId?: boolean
   typeId?: boolean
   title?: boolean
+  percent?: boolean
   amountRub?: boolean
   grantedBy?: boolean
   createdAt?: boolean
@@ -712,6 +755,7 @@ export type PayrollBonusSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   entryId?: boolean
   typeId?: boolean
   title?: boolean
+  percent?: boolean
   amountRub?: boolean
   grantedBy?: boolean
   createdAt?: boolean
@@ -724,12 +768,13 @@ export type PayrollBonusSelectScalar = {
   entryId?: boolean
   typeId?: boolean
   title?: boolean
+  percent?: boolean
   amountRub?: boolean
   grantedBy?: boolean
   createdAt?: boolean
 }
 
-export type PayrollBonusOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "entryId" | "typeId" | "title" | "amountRub" | "grantedBy" | "createdAt", ExtArgs["result"]["payrollBonus"]>
+export type PayrollBonusOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "entryId" | "typeId" | "title" | "percent" | "amountRub" | "grantedBy" | "createdAt", ExtArgs["result"]["payrollBonus"]>
 export type PayrollBonusInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   entry?: boolean | Prisma.PayrollEntryDefaultArgs<ExtArgs>
   type?: boolean | Prisma.PayrollBonus$typeArgs<ExtArgs>
@@ -754,6 +799,7 @@ export type $PayrollBonusPayload<ExtArgs extends runtime.Types.Extensions.Intern
     entryId: number
     typeId: number | null
     title: string
+    percent: number
     amountRub: number
     grantedBy: string
     createdAt: Date
@@ -1186,6 +1232,7 @@ export interface PayrollBonusFieldRefs {
   readonly entryId: Prisma.FieldRef<"PayrollBonus", 'Int'>
   readonly typeId: Prisma.FieldRef<"PayrollBonus", 'Int'>
   readonly title: Prisma.FieldRef<"PayrollBonus", 'String'>
+  readonly percent: Prisma.FieldRef<"PayrollBonus", 'Float'>
   readonly amountRub: Prisma.FieldRef<"PayrollBonus", 'Int'>
   readonly grantedBy: Prisma.FieldRef<"PayrollBonus", 'String'>
   readonly createdAt: Prisma.FieldRef<"PayrollBonus", 'DateTime'>
