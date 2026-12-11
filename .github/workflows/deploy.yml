@@ -124,8 +124,13 @@ jobs:
             trap 'docker logout ghcr.io >/dev/null 2>&1 || true' EXIT
             grep -q '^SERVER_TAG=' .env.deploy || echo 'SERVER_TAG=latest' >> .env.deploy
             prev=$(grep '^SERVER_TAG=' .env.deploy | cut -d= -f2)
+            # До успешного pull прежний тег остаётся в конфигурации.
+            if ! SERVER_TAG="$TAG" $C pull server; then
+              echo "Не удалось скачать образ, повторяю загрузку через 10 секунд."
+              sleep 10
+              SERVER_TAG="$TAG" $C pull server
+            fi
             sed -i "s/^SERVER_TAG=.*/SERVER_TAG=${TAG}/" .env.deploy
-            $C pull server
             if [ "${PULL_ONLY:-false}" = "true" ]; then
               echo "Образ ${TAG} скачан, тег записан в .env.deploy. Перезапуск не выполняется (pull_only)."
               exit 0
