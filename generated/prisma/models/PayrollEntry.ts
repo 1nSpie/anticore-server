@@ -30,6 +30,7 @@ export type PayrollEntryAvgAggregateOutputType = {
   id: number | null
   visitId: number | null
   staffId: number | null
+  priceRub: number | null
   baseRub: number | null
 }
 
@@ -37,6 +38,7 @@ export type PayrollEntrySumAggregateOutputType = {
   id: number | null
   visitId: number | null
   staffId: number | null
+  priceRub: number | null
   baseRub: number | null
 }
 
@@ -46,6 +48,7 @@ export type PayrollEntryMinAggregateOutputType = {
   staffId: number | null
   staffName: string | null
   role: $Enums.PayrollRole | null
+  priceRub: number | null
   baseRub: number | null
   accruedAt: Date | null
   createdAt: Date | null
@@ -57,6 +60,7 @@ export type PayrollEntryMaxAggregateOutputType = {
   staffId: number | null
   staffName: string | null
   role: $Enums.PayrollRole | null
+  priceRub: number | null
   baseRub: number | null
   accruedAt: Date | null
   createdAt: Date | null
@@ -68,6 +72,7 @@ export type PayrollEntryCountAggregateOutputType = {
   staffId: number
   staffName: number
   role: number
+  priceRub: number
   baseRub: number
   accruedAt: number
   createdAt: number
@@ -79,6 +84,7 @@ export type PayrollEntryAvgAggregateInputType = {
   id?: true
   visitId?: true
   staffId?: true
+  priceRub?: true
   baseRub?: true
 }
 
@@ -86,6 +92,7 @@ export type PayrollEntrySumAggregateInputType = {
   id?: true
   visitId?: true
   staffId?: true
+  priceRub?: true
   baseRub?: true
 }
 
@@ -95,6 +102,7 @@ export type PayrollEntryMinAggregateInputType = {
   staffId?: true
   staffName?: true
   role?: true
+  priceRub?: true
   baseRub?: true
   accruedAt?: true
   createdAt?: true
@@ -106,6 +114,7 @@ export type PayrollEntryMaxAggregateInputType = {
   staffId?: true
   staffName?: true
   role?: true
+  priceRub?: true
   baseRub?: true
   accruedAt?: true
   createdAt?: true
@@ -117,6 +126,7 @@ export type PayrollEntryCountAggregateInputType = {
   staffId?: true
   staffName?: true
   role?: true
+  priceRub?: true
   baseRub?: true
   accruedAt?: true
   createdAt?: true
@@ -215,6 +225,7 @@ export type PayrollEntryGroupByOutputType = {
   staffId: number | null
   staffName: string
   role: $Enums.PayrollRole
+  priceRub: number
   baseRub: number
   accruedAt: Date | null
   createdAt: Date
@@ -249,6 +260,7 @@ export type PayrollEntryWhereInput = {
   staffId?: Prisma.IntNullableFilter<"PayrollEntry"> | number | null
   staffName?: Prisma.StringFilter<"PayrollEntry"> | string
   role?: Prisma.EnumPayrollRoleFilter<"PayrollEntry"> | $Enums.PayrollRole
+  priceRub?: Prisma.IntFilter<"PayrollEntry"> | number
   baseRub?: Prisma.IntFilter<"PayrollEntry"> | number
   accruedAt?: Prisma.DateTimeNullableFilter<"PayrollEntry"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PayrollEntry"> | Date | string
@@ -263,6 +275,7 @@ export type PayrollEntryOrderByWithRelationInput = {
   staffId?: Prisma.SortOrderInput | Prisma.SortOrder
   staffName?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  priceRub?: Prisma.SortOrder
   baseRub?: Prisma.SortOrder
   accruedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -281,6 +294,7 @@ export type PayrollEntryWhereUniqueInput = Prisma.AtLeast<{
   staffId?: Prisma.IntNullableFilter<"PayrollEntry"> | number | null
   staffName?: Prisma.StringFilter<"PayrollEntry"> | string
   role?: Prisma.EnumPayrollRoleFilter<"PayrollEntry"> | $Enums.PayrollRole
+  priceRub?: Prisma.IntFilter<"PayrollEntry"> | number
   baseRub?: Prisma.IntFilter<"PayrollEntry"> | number
   accruedAt?: Prisma.DateTimeNullableFilter<"PayrollEntry"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PayrollEntry"> | Date | string
@@ -295,6 +309,7 @@ export type PayrollEntryOrderByWithAggregationInput = {
   staffId?: Prisma.SortOrderInput | Prisma.SortOrder
   staffName?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  priceRub?: Prisma.SortOrder
   baseRub?: Prisma.SortOrder
   accruedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -314,6 +329,7 @@ export type PayrollEntryScalarWhereWithAggregatesInput = {
   staffId?: Prisma.IntNullableWithAggregatesFilter<"PayrollEntry"> | number | null
   staffName?: Prisma.StringWithAggregatesFilter<"PayrollEntry"> | string
   role?: Prisma.EnumPayrollRoleWithAggregatesFilter<"PayrollEntry"> | $Enums.PayrollRole
+  priceRub?: Prisma.IntWithAggregatesFilter<"PayrollEntry"> | number
   baseRub?: Prisma.IntWithAggregatesFilter<"PayrollEntry"> | number
   accruedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PayrollEntry"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PayrollEntry"> | Date | string
@@ -322,6 +338,7 @@ export type PayrollEntryScalarWhereWithAggregatesInput = {
 export type PayrollEntryCreateInput = {
   staffName: string
   role: $Enums.PayrollRole
+  priceRub?: number
   baseRub: number
   accruedAt?: Date | string | null
   createdAt?: Date | string
@@ -336,6 +353,7 @@ export type PayrollEntryUncheckedCreateInput = {
   staffId?: number | null
   staffName: string
   role: $Enums.PayrollRole
+  priceRub?: number
   baseRub: number
   accruedAt?: Date | string | null
   createdAt?: Date | string
@@ -345,6 +363,7 @@ export type PayrollEntryUncheckedCreateInput = {
 export type PayrollEntryUpdateInput = {
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -359,6 +378,7 @@ export type PayrollEntryUncheckedUpdateInput = {
   staffId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -371,6 +391,7 @@ export type PayrollEntryCreateManyInput = {
   staffId?: number | null
   staffName: string
   role: $Enums.PayrollRole
+  priceRub?: number
   baseRub: number
   accruedAt?: Date | string | null
   createdAt?: Date | string
@@ -379,6 +400,7 @@ export type PayrollEntryCreateManyInput = {
 export type PayrollEntryUpdateManyMutationInput = {
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -390,6 +412,7 @@ export type PayrollEntryUncheckedUpdateManyInput = {
   staffId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -417,6 +440,7 @@ export type PayrollEntryCountOrderByAggregateInput = {
   staffId?: Prisma.SortOrder
   staffName?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  priceRub?: Prisma.SortOrder
   baseRub?: Prisma.SortOrder
   accruedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -426,6 +450,7 @@ export type PayrollEntryAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   visitId?: Prisma.SortOrder
   staffId?: Prisma.SortOrder
+  priceRub?: Prisma.SortOrder
   baseRub?: Prisma.SortOrder
 }
 
@@ -435,6 +460,7 @@ export type PayrollEntryMaxOrderByAggregateInput = {
   staffId?: Prisma.SortOrder
   staffName?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  priceRub?: Prisma.SortOrder
   baseRub?: Prisma.SortOrder
   accruedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -446,6 +472,7 @@ export type PayrollEntryMinOrderByAggregateInput = {
   staffId?: Prisma.SortOrder
   staffName?: Prisma.SortOrder
   role?: Prisma.SortOrder
+  priceRub?: Prisma.SortOrder
   baseRub?: Prisma.SortOrder
   accruedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -455,6 +482,7 @@ export type PayrollEntrySumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   visitId?: Prisma.SortOrder
   staffId?: Prisma.SortOrder
+  priceRub?: Prisma.SortOrder
   baseRub?: Prisma.SortOrder
 }
 
@@ -564,6 +592,7 @@ export type PayrollEntryUpdateOneRequiredWithoutBonusesNestedInput = {
 export type PayrollEntryCreateWithoutVisitInput = {
   staffName: string
   role: $Enums.PayrollRole
+  priceRub?: number
   baseRub: number
   accruedAt?: Date | string | null
   createdAt?: Date | string
@@ -576,6 +605,7 @@ export type PayrollEntryUncheckedCreateWithoutVisitInput = {
   staffId?: number | null
   staffName: string
   role: $Enums.PayrollRole
+  priceRub?: number
   baseRub: number
   accruedAt?: Date | string | null
   createdAt?: Date | string
@@ -617,6 +647,7 @@ export type PayrollEntryScalarWhereInput = {
   staffId?: Prisma.IntNullableFilter<"PayrollEntry"> | number | null
   staffName?: Prisma.StringFilter<"PayrollEntry"> | string
   role?: Prisma.EnumPayrollRoleFilter<"PayrollEntry"> | $Enums.PayrollRole
+  priceRub?: Prisma.IntFilter<"PayrollEntry"> | number
   baseRub?: Prisma.IntFilter<"PayrollEntry"> | number
   accruedAt?: Prisma.DateTimeNullableFilter<"PayrollEntry"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PayrollEntry"> | Date | string
@@ -625,6 +656,7 @@ export type PayrollEntryScalarWhereInput = {
 export type PayrollEntryCreateWithoutStaffInput = {
   staffName: string
   role: $Enums.PayrollRole
+  priceRub?: number
   baseRub: number
   accruedAt?: Date | string | null
   createdAt?: Date | string
@@ -637,6 +669,7 @@ export type PayrollEntryUncheckedCreateWithoutStaffInput = {
   visitId: number
   staffName: string
   role: $Enums.PayrollRole
+  priceRub?: number
   baseRub: number
   accruedAt?: Date | string | null
   createdAt?: Date | string
@@ -672,6 +705,7 @@ export type PayrollEntryUpdateManyWithWhereWithoutStaffInput = {
 export type PayrollEntryCreateWithoutBonusesInput = {
   staffName: string
   role: $Enums.PayrollRole
+  priceRub?: number
   baseRub: number
   accruedAt?: Date | string | null
   createdAt?: Date | string
@@ -685,6 +719,7 @@ export type PayrollEntryUncheckedCreateWithoutBonusesInput = {
   staffId?: number | null
   staffName: string
   role: $Enums.PayrollRole
+  priceRub?: number
   baseRub: number
   accruedAt?: Date | string | null
   createdAt?: Date | string
@@ -709,6 +744,7 @@ export type PayrollEntryUpdateToOneWithWhereWithoutBonusesInput = {
 export type PayrollEntryUpdateWithoutBonusesInput = {
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -722,6 +758,7 @@ export type PayrollEntryUncheckedUpdateWithoutBonusesInput = {
   staffId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -732,6 +769,7 @@ export type PayrollEntryCreateManyVisitInput = {
   staffId?: number | null
   staffName: string
   role: $Enums.PayrollRole
+  priceRub?: number
   baseRub: number
   accruedAt?: Date | string | null
   createdAt?: Date | string
@@ -740,6 +778,7 @@ export type PayrollEntryCreateManyVisitInput = {
 export type PayrollEntryUpdateWithoutVisitInput = {
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -752,6 +791,7 @@ export type PayrollEntryUncheckedUpdateWithoutVisitInput = {
   staffId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -763,6 +803,7 @@ export type PayrollEntryUncheckedUpdateManyWithoutVisitInput = {
   staffId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -773,6 +814,7 @@ export type PayrollEntryCreateManyStaffInput = {
   visitId: number
   staffName: string
   role: $Enums.PayrollRole
+  priceRub?: number
   baseRub: number
   accruedAt?: Date | string | null
   createdAt?: Date | string
@@ -781,6 +823,7 @@ export type PayrollEntryCreateManyStaffInput = {
 export type PayrollEntryUpdateWithoutStaffInput = {
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -793,6 +836,7 @@ export type PayrollEntryUncheckedUpdateWithoutStaffInput = {
   visitId?: Prisma.IntFieldUpdateOperationsInput | number
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -804,6 +848,7 @@ export type PayrollEntryUncheckedUpdateManyWithoutStaffInput = {
   visitId?: Prisma.IntFieldUpdateOperationsInput | number
   staffName?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
+  priceRub?: Prisma.IntFieldUpdateOperationsInput | number
   baseRub?: Prisma.IntFieldUpdateOperationsInput | number
   accruedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -846,6 +891,7 @@ export type PayrollEntrySelect<ExtArgs extends runtime.Types.Extensions.Internal
   staffId?: boolean
   staffName?: boolean
   role?: boolean
+  priceRub?: boolean
   baseRub?: boolean
   accruedAt?: boolean
   createdAt?: boolean
@@ -861,6 +907,7 @@ export type PayrollEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   staffId?: boolean
   staffName?: boolean
   role?: boolean
+  priceRub?: boolean
   baseRub?: boolean
   accruedAt?: boolean
   createdAt?: boolean
@@ -874,6 +921,7 @@ export type PayrollEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   staffId?: boolean
   staffName?: boolean
   role?: boolean
+  priceRub?: boolean
   baseRub?: boolean
   accruedAt?: boolean
   createdAt?: boolean
@@ -887,12 +935,13 @@ export type PayrollEntrySelectScalar = {
   staffId?: boolean
   staffName?: boolean
   role?: boolean
+  priceRub?: boolean
   baseRub?: boolean
   accruedAt?: boolean
   createdAt?: boolean
 }
 
-export type PayrollEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "visitId" | "staffId" | "staffName" | "role" | "baseRub" | "accruedAt" | "createdAt", ExtArgs["result"]["payrollEntry"]>
+export type PayrollEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "visitId" | "staffId" | "staffName" | "role" | "priceRub" | "baseRub" | "accruedAt" | "createdAt", ExtArgs["result"]["payrollEntry"]>
 export type PayrollEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   visit?: boolean | Prisma.VisitHistoryDefaultArgs<ExtArgs>
   staff?: boolean | Prisma.PayrollEntry$staffArgs<ExtArgs>
@@ -924,6 +973,7 @@ export type $PayrollEntryPayload<ExtArgs extends runtime.Types.Extensions.Intern
     staffId: number | null
     staffName: string
     role: $Enums.PayrollRole
+    priceRub: number
     baseRub: number
     accruedAt: Date | null
     createdAt: Date
@@ -1358,6 +1408,7 @@ export interface PayrollEntryFieldRefs {
   readonly staffId: Prisma.FieldRef<"PayrollEntry", 'Int'>
   readonly staffName: Prisma.FieldRef<"PayrollEntry", 'String'>
   readonly role: Prisma.FieldRef<"PayrollEntry", 'PayrollRole'>
+  readonly priceRub: Prisma.FieldRef<"PayrollEntry", 'Int'>
   readonly baseRub: Prisma.FieldRef<"PayrollEntry", 'Int'>
   readonly accruedAt: Prisma.FieldRef<"PayrollEntry", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"PayrollEntry", 'DateTime'>

@@ -29,7 +29,7 @@ describe("PayrollService.syncMasters", () => {
     const { svc, prisma } = setup();
     await svc.syncMasters(1, [7], []);
     expect(prisma.payrollEntry.createMany.mock.calls[0][0].data).toEqual([
-      { visitId: 1, staffId: 7, staffName: "Мастер", role: "MASTER", baseRub: 3000, accruedAt: null },
+      { visitId: 1, staffId: 7, staffName: "Мастер", role: "MASTER", priceRub: 100000, baseRub: 3000, accruedAt: null },
     ]);
   });
 
@@ -58,7 +58,7 @@ describe("PayrollService.setReceiver", () => {
     await svc.setReceiver(1, 5, {} as any);
     expect(prisma.payrollEntry.deleteMany).toHaveBeenCalledWith({ where: { visitId: 1, role: "RECEIVER" } });
     expect(prisma.payrollEntry.create).toHaveBeenCalledWith({
-      data: { visitId: 1, staffId: 5, staffName: "Админ", role: "RECEIVER", baseRub: 1000, accruedAt: null },
+      data: { visitId: 1, staffId: 5, staffName: "Админ", role: "RECEIVER", priceRub: 100000, baseRub: 1000, accruedAt: null },
     });
   });
 
@@ -98,8 +98,8 @@ describe("PayrollService.setReceiver", () => {
 });
 
 describe("PayrollService.setBonus", () => {
-  const entry = (over = {}) => ({ id: 1, visitId: 3, role: "MASTER", accruedAt: new Date(), ...over });
-  const type = (over = {}) => ({ id: 2, title: "Чистота", amountRub: 300, role: "MASTER", active: true, ...over });
+  const entry = (over = {}) => ({ id: 1, visitId: 3, role: "MASTER", priceRub: 100000, accruedAt: new Date(), ...over });
+  const type = (over = {}) => ({ id: 2, title: "Чистота", percent: 2, amountRub: 300, role: "MASTER", active: true, ...over });
 
   it("до закрытия машины доп. выплату поставить нельзя", async () => {
     const { svc, prisma } = setup();
@@ -114,12 +114,12 @@ describe("PayrollService.setBonus", () => {
     await expect(svc.setBonus(1, 2, true, {} as any)).rejects.toBeInstanceOf(BadRequestException);
   });
 
-  it("сумма и название копируются из справочника на момент отметки", async () => {
+  it("процент и рассчитанная сумма копируются из справочника на момент отметки", async () => {
     const { svc, prisma } = setup();
     prisma.payrollEntry.findUnique.mockResolvedValue(entry());
     prisma.payrollBonusType.findUnique.mockResolvedValue(type());
     await svc.setBonus(1, 2, true, {} as any);
-    expect(prisma.payrollBonus.upsert.mock.calls[0][0].create).toEqual({ entryId: 1, typeId: 2, title: "Чистота", amountRub: 300, grantedBy: "admin" });
+    expect(prisma.payrollBonus.upsert.mock.calls[0][0].create).toEqual({ entryId: 1, typeId: 2, title: "Чистота", percent: 2, amountRub: 2000, grantedBy: "admin" });
   });
 
   it("отключённый тип поставить нельзя, но снять можно", async () => {

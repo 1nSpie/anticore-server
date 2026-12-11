@@ -83,13 +83,15 @@ export class PayrollService {
       this.prisma.visitHistory.findUnique({ where: { id: visitId }, select: { completedAt: true, priceRub: true } }),
       this.prisma.staff.findMany({ where: { id: { in: added } }, select: { id: true, fullName: true } }),
     ]);
-    const baseRub = await this.rateFor(PayrollRole.MASTER, visit?.priceRub ?? null);
+    const priceRub = visit?.priceRub ?? 0;
+    const baseRub = await this.rateFor(PayrollRole.MASTER, priceRub);
     await this.prisma.payrollEntry.createMany({
       data: staff.map((s) => ({
         visitId,
         staffId: s.id,
         staffName: s.fullName,
         role: PayrollRole.MASTER,
+        priceRub,
         baseRub,
         accruedAt: visit?.completedAt ?? null,
       })),
@@ -115,7 +117,8 @@ export class PayrollService {
       }
       fullName = staff.fullName;
     }
-    const baseRub = staffId === null ? 0 : await this.rateFor(PayrollRole.RECEIVER, visit.priceRub);
+    const priceRub = visit.priceRub ?? 0;
+    const baseRub = staffId === null ? 0 : await this.rateFor(PayrollRole.RECEIVER, priceRub);
 
     await this.prisma.$transaction([
       this.prisma.visitHistory.update({ where: { id: visitId }, data: { receiverId: staffId } }),
@@ -124,7 +127,7 @@ export class PayrollService {
         ? []
         : [
             this.prisma.payrollEntry.create({
-              data: { visitId, staffId, staffName: fullName, role: PayrollRole.RECEIVER, baseRub, accruedAt: visit.completedAt },
+              data: { visitId, staffId, staffName: fullName, role: PayrollRole.RECEIVER, priceRub, baseRub, accruedAt: visit.completedAt },
             }),
           ]),
     ]);
@@ -180,7 +183,7 @@ export class PayrollService {
         role: e.role,
         baseRub: e.baseRub,
         accrued: !!e.accruedAt,
-        bonuses: e.bonuses.map((b) => ({ id: b.id, typeId: b.typeId, title: b.title, amountRub: b.amountRub })),
+        bonuses: e.bonuses.map((b) => ({ id: b.id, typeId: b.typeId, title: b.title, percent: b.percent, amountRub: b.amountRub })),
         totalRub: entryTotal(e.baseRub, e.bonuses),
       })),
     };
@@ -199,7 +202,7 @@ export class PayrollService {
       if (!type.active) throw new BadRequestException("Тип выплаты отключён");
       await this.prisma.payrollBonus.upsert({
         where: { entryId_typeId: { entryId, typeId } },
-        create: { entryId, typeId, title: type.title, amountRub: type.amountRub, grantedBy: adminActor(req) },
+        create: { entryId, typeId, title: type.title, percent: type.percent, amountRub: Math.round(entry.priceRub * type.percent / 100), grantedBy: adminActor(req) },
         update: {},
       });
     } else {
@@ -209,7 +212,7 @@ export class PayrollService {
       action: StaffAuditAction.PAYROLL_BONUS_SET,
       actor: adminActor(req),
       req,
-      meta: { entryId, visitId: entry.visitId, typeId, title: type.title, amountRub: type.amountRub, granted },
+      meta: { entryId, visitId: entry.visitId, typeId, title: type.title, percent: type.percent, granted },
     });
     return this.forVisit(entry.visitId);
   }
@@ -264,7 +267,7 @@ export class PayrollService {
         staffName: r.staffName,
         role: r.role,
         baseRub: r.baseRub,
-        bonuses: r.bonuses.map((b) => ({ title: b.title, amountRub: b.amountRub })),
+        bonuses: r.bonuses.map((b) => ({ title: b.title, percent: b.percent, amountRub: b.amountRub })),
         totalRub: entryTotal(r.baseRub, r.bonuses),
         accruedAt: r.accruedAt!.toISOString(),
       })),

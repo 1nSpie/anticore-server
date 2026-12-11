@@ -1,9 +1,9 @@
 import { Transform, Type } from "class-transformer";
-import { IsBoolean, IsEnum, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength } from "class-validator";
+import { IsBoolean, IsEnum, IsInt, IsNumber, IsOptional, IsString, Matches, Max, MaxLength, Min, MinLength } from "class-validator";
 import { CrmLocation, PayrollRole } from "../../../generated/prisma/client";
 
 const trim = ({ value }: { value: unknown }) => (typeof value === "string" ? value.trim() : value);
-const MAX_RUB = 10_000_000;
+const MAX_PERCENT = 100;
 
 export class UpdatePayrollSettingsDto {
   @IsInt() @Min(0) @Max(100)
@@ -17,8 +17,8 @@ export class CreateBonusTypeDto {
   @Transform(trim) @IsString() @MinLength(2) @MaxLength(80)
   title: string;
 
-  @IsInt() @Min(0) @Max(MAX_RUB)
-  amountRub: number;
+  @IsNumber({ maxDecimalPlaces: 2 }) @Min(0) @Max(MAX_PERCENT)
+  percent: number;
 
   @IsEnum(PayrollRole)
   role: PayrollRole;
@@ -28,8 +28,8 @@ export class UpdateBonusTypeDto {
   @IsOptional() @Transform(trim) @IsString() @MinLength(2) @MaxLength(80)
   title?: string;
 
-  @IsOptional() @IsInt() @Min(0) @Max(MAX_RUB)
-  amountRub?: number;
+  @IsOptional() @IsNumber({ maxDecimalPlaces: 2 }) @Min(0) @Max(MAX_PERCENT)
+  percent?: number;
 
   @IsOptional() @IsBoolean()
   active?: boolean;

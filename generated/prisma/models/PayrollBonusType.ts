@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace"
 
 /**
  * Model PayrollBonusType
- * Справочник доп. выплат («Чистота», «Отзыв» …): сумма и для кого применяется.
+ * Справочник доп. выплат («Чистота», «Отзыв» …): процент от стоимости авто и для кого применяется.
  */
 export type PayrollBonusTypeModel = runtime.Types.Result.DefaultSelection<Prisma.$PayrollBonusTypePayload>
 
@@ -28,12 +28,14 @@ export type AggregatePayrollBonusType = {
 
 export type PayrollBonusTypeAvgAggregateOutputType = {
   id: number | null
+  percent: number | null
   amountRub: number | null
   sortOrder: number | null
 }
 
 export type PayrollBonusTypeSumAggregateOutputType = {
   id: number | null
+  percent: number | null
   amountRub: number | null
   sortOrder: number | null
 }
@@ -41,6 +43,7 @@ export type PayrollBonusTypeSumAggregateOutputType = {
 export type PayrollBonusTypeMinAggregateOutputType = {
   id: number | null
   title: string | null
+  percent: number | null
   amountRub: number | null
   role: $Enums.PayrollRole | null
   active: boolean | null
@@ -51,6 +54,7 @@ export type PayrollBonusTypeMinAggregateOutputType = {
 export type PayrollBonusTypeMaxAggregateOutputType = {
   id: number | null
   title: string | null
+  percent: number | null
   amountRub: number | null
   role: $Enums.PayrollRole | null
   active: boolean | null
@@ -61,6 +65,7 @@ export type PayrollBonusTypeMaxAggregateOutputType = {
 export type PayrollBonusTypeCountAggregateOutputType = {
   id: number
   title: number
+  percent: number
   amountRub: number
   role: number
   active: number
@@ -72,12 +77,14 @@ export type PayrollBonusTypeCountAggregateOutputType = {
 
 export type PayrollBonusTypeAvgAggregateInputType = {
   id?: true
+  percent?: true
   amountRub?: true
   sortOrder?: true
 }
 
 export type PayrollBonusTypeSumAggregateInputType = {
   id?: true
+  percent?: true
   amountRub?: true
   sortOrder?: true
 }
@@ -85,6 +92,7 @@ export type PayrollBonusTypeSumAggregateInputType = {
 export type PayrollBonusTypeMinAggregateInputType = {
   id?: true
   title?: true
+  percent?: true
   amountRub?: true
   role?: true
   active?: true
@@ -95,6 +103,7 @@ export type PayrollBonusTypeMinAggregateInputType = {
 export type PayrollBonusTypeMaxAggregateInputType = {
   id?: true
   title?: true
+  percent?: true
   amountRub?: true
   role?: true
   active?: true
@@ -105,6 +114,7 @@ export type PayrollBonusTypeMaxAggregateInputType = {
 export type PayrollBonusTypeCountAggregateInputType = {
   id?: true
   title?: true
+  percent?: true
   amountRub?: true
   role?: true
   active?: true
@@ -202,6 +212,7 @@ export type PayrollBonusTypeGroupByArgs<ExtArgs extends runtime.Types.Extensions
 export type PayrollBonusTypeGroupByOutputType = {
   id: number
   title: string
+  percent: number
   amountRub: number
   role: $Enums.PayrollRole
   active: boolean
@@ -235,6 +246,7 @@ export type PayrollBonusTypeWhereInput = {
   NOT?: Prisma.PayrollBonusTypeWhereInput | Prisma.PayrollBonusTypeWhereInput[]
   id?: Prisma.IntFilter<"PayrollBonusType"> | number
   title?: Prisma.StringFilter<"PayrollBonusType"> | string
+  percent?: Prisma.FloatFilter<"PayrollBonusType"> | number
   amountRub?: Prisma.IntFilter<"PayrollBonusType"> | number
   role?: Prisma.EnumPayrollRoleFilter<"PayrollBonusType"> | $Enums.PayrollRole
   active?: Prisma.BoolFilter<"PayrollBonusType"> | boolean
@@ -246,6 +258,7 @@ export type PayrollBonusTypeWhereInput = {
 export type PayrollBonusTypeOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   role?: Prisma.SortOrder
   active?: Prisma.SortOrder
@@ -260,6 +273,7 @@ export type PayrollBonusTypeWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.PayrollBonusTypeWhereInput[]
   NOT?: Prisma.PayrollBonusTypeWhereInput | Prisma.PayrollBonusTypeWhereInput[]
   title?: Prisma.StringFilter<"PayrollBonusType"> | string
+  percent?: Prisma.FloatFilter<"PayrollBonusType"> | number
   amountRub?: Prisma.IntFilter<"PayrollBonusType"> | number
   role?: Prisma.EnumPayrollRoleFilter<"PayrollBonusType"> | $Enums.PayrollRole
   active?: Prisma.BoolFilter<"PayrollBonusType"> | boolean
@@ -271,6 +285,7 @@ export type PayrollBonusTypeWhereUniqueInput = Prisma.AtLeast<{
 export type PayrollBonusTypeOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   role?: Prisma.SortOrder
   active?: Prisma.SortOrder
@@ -289,6 +304,7 @@ export type PayrollBonusTypeScalarWhereWithAggregatesInput = {
   NOT?: Prisma.PayrollBonusTypeScalarWhereWithAggregatesInput | Prisma.PayrollBonusTypeScalarWhereWithAggregatesInput[]
   id?: Prisma.IntWithAggregatesFilter<"PayrollBonusType"> | number
   title?: Prisma.StringWithAggregatesFilter<"PayrollBonusType"> | string
+  percent?: Prisma.FloatWithAggregatesFilter<"PayrollBonusType"> | number
   amountRub?: Prisma.IntWithAggregatesFilter<"PayrollBonusType"> | number
   role?: Prisma.EnumPayrollRoleWithAggregatesFilter<"PayrollBonusType"> | $Enums.PayrollRole
   active?: Prisma.BoolWithAggregatesFilter<"PayrollBonusType"> | boolean
@@ -298,7 +314,8 @@ export type PayrollBonusTypeScalarWhereWithAggregatesInput = {
 
 export type PayrollBonusTypeCreateInput = {
   title: string
-  amountRub: number
+  percent?: number
+  amountRub?: number
   role: $Enums.PayrollRole
   active?: boolean
   sortOrder?: number
@@ -309,7 +326,8 @@ export type PayrollBonusTypeCreateInput = {
 export type PayrollBonusTypeUncheckedCreateInput = {
   id?: number
   title: string
-  amountRub: number
+  percent?: number
+  amountRub?: number
   role: $Enums.PayrollRole
   active?: boolean
   sortOrder?: number
@@ -319,6 +337,7 @@ export type PayrollBonusTypeUncheckedCreateInput = {
 
 export type PayrollBonusTypeUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -330,6 +349,7 @@ export type PayrollBonusTypeUpdateInput = {
 export type PayrollBonusTypeUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -341,7 +361,8 @@ export type PayrollBonusTypeUncheckedUpdateInput = {
 export type PayrollBonusTypeCreateManyInput = {
   id?: number
   title: string
-  amountRub: number
+  percent?: number
+  amountRub?: number
   role: $Enums.PayrollRole
   active?: boolean
   sortOrder?: number
@@ -350,6 +371,7 @@ export type PayrollBonusTypeCreateManyInput = {
 
 export type PayrollBonusTypeUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -360,6 +382,7 @@ export type PayrollBonusTypeUpdateManyMutationInput = {
 export type PayrollBonusTypeUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -370,6 +393,7 @@ export type PayrollBonusTypeUncheckedUpdateManyInput = {
 export type PayrollBonusTypeCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   role?: Prisma.SortOrder
   active?: Prisma.SortOrder
@@ -379,6 +403,7 @@ export type PayrollBonusTypeCountOrderByAggregateInput = {
 
 export type PayrollBonusTypeAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
@@ -386,6 +411,7 @@ export type PayrollBonusTypeAvgOrderByAggregateInput = {
 export type PayrollBonusTypeMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   role?: Prisma.SortOrder
   active?: Prisma.SortOrder
@@ -396,6 +422,7 @@ export type PayrollBonusTypeMaxOrderByAggregateInput = {
 export type PayrollBonusTypeMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   title?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   role?: Prisma.SortOrder
   active?: Prisma.SortOrder
@@ -405,6 +432,7 @@ export type PayrollBonusTypeMinOrderByAggregateInput = {
 
 export type PayrollBonusTypeSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
+  percent?: Prisma.SortOrder
   amountRub?: Prisma.SortOrder
   sortOrder?: Prisma.SortOrder
 }
@@ -436,7 +464,8 @@ export type PayrollBonusTypeUpdateOneWithoutBonusesNestedInput = {
 
 export type PayrollBonusTypeCreateWithoutBonusesInput = {
   title: string
-  amountRub: number
+  percent?: number
+  amountRub?: number
   role: $Enums.PayrollRole
   active?: boolean
   sortOrder?: number
@@ -446,7 +475,8 @@ export type PayrollBonusTypeCreateWithoutBonusesInput = {
 export type PayrollBonusTypeUncheckedCreateWithoutBonusesInput = {
   id?: number
   title: string
-  amountRub: number
+  percent?: number
+  amountRub?: number
   role: $Enums.PayrollRole
   active?: boolean
   sortOrder?: number
@@ -471,6 +501,7 @@ export type PayrollBonusTypeUpdateToOneWithWhereWithoutBonusesInput = {
 
 export type PayrollBonusTypeUpdateWithoutBonusesInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -481,6 +512,7 @@ export type PayrollBonusTypeUpdateWithoutBonusesInput = {
 export type PayrollBonusTypeUncheckedUpdateWithoutBonusesInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  percent?: Prisma.FloatFieldUpdateOperationsInput | number
   amountRub?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumPayrollRoleFieldUpdateOperationsInput | $Enums.PayrollRole
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -522,6 +554,7 @@ export type PayrollBonusTypeCountOutputTypeCountBonusesArgs<ExtArgs extends runt
 export type PayrollBonusTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  percent?: boolean
   amountRub?: boolean
   role?: boolean
   active?: boolean
@@ -534,6 +567,7 @@ export type PayrollBonusTypeSelect<ExtArgs extends runtime.Types.Extensions.Inte
 export type PayrollBonusTypeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  percent?: boolean
   amountRub?: boolean
   role?: boolean
   active?: boolean
@@ -544,6 +578,7 @@ export type PayrollBonusTypeSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
 export type PayrollBonusTypeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   title?: boolean
+  percent?: boolean
   amountRub?: boolean
   role?: boolean
   active?: boolean
@@ -554,6 +589,7 @@ export type PayrollBonusTypeSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
 export type PayrollBonusTypeSelectScalar = {
   id?: boolean
   title?: boolean
+  percent?: boolean
   amountRub?: boolean
   role?: boolean
   active?: boolean
@@ -561,7 +597,7 @@ export type PayrollBonusTypeSelectScalar = {
   createdAt?: boolean
 }
 
-export type PayrollBonusTypeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "amountRub" | "role" | "active" | "sortOrder" | "createdAt", ExtArgs["result"]["payrollBonusType"]>
+export type PayrollBonusTypeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "percent" | "amountRub" | "role" | "active" | "sortOrder" | "createdAt", ExtArgs["result"]["payrollBonusType"]>
 export type PayrollBonusTypeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bonuses?: boolean | Prisma.PayrollBonusType$bonusesArgs<ExtArgs>
   _count?: boolean | Prisma.PayrollBonusTypeCountOutputTypeDefaultArgs<ExtArgs>
@@ -577,6 +613,7 @@ export type $PayrollBonusTypePayload<ExtArgs extends runtime.Types.Extensions.In
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     title: string
+    percent: number
     amountRub: number
     role: $Enums.PayrollRole
     active: boolean
@@ -1008,6 +1045,7 @@ export interface Prisma__PayrollBonusTypeClient<T, Null = never, ExtArgs extends
 export interface PayrollBonusTypeFieldRefs {
   readonly id: Prisma.FieldRef<"PayrollBonusType", 'Int'>
   readonly title: Prisma.FieldRef<"PayrollBonusType", 'String'>
+  readonly percent: Prisma.FieldRef<"PayrollBonusType", 'Float'>
   readonly amountRub: Prisma.FieldRef<"PayrollBonusType", 'Int'>
   readonly role: Prisma.FieldRef<"PayrollBonusType", 'PayrollRole'>
   readonly active: Prisma.FieldRef<"PayrollBonusType", 'Boolean'>

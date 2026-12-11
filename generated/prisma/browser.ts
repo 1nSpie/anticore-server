@@ -296,7 +296,7 @@ export type VisitHandover = Prisma.VisitHandoverModel
 export type PayrollSettings = Prisma.PayrollSettingsModel
 /**
  * Model PayrollBonusType
- * Справочник доп. выплат («Чистота», «Отзыв» …): сумма и для кого применяется.
+ * Справочник доп. выплат («Чистота», «Отзыв» …): процент от стоимости авто и для кого применяется.
  */
 export type PayrollBonusType = Prisma.PayrollBonusTypeModel
 /**
@@ -306,7 +306,7 @@ export type PayrollBonusType = Prisma.PayrollBonusTypeModel
 export type PayrollEntry = Prisma.PayrollEntryModel
 /**
  * Model PayrollBonus
- * Доп. выплата, отмеченная управляющим; название и сумма копируются из справочника.
+ * Доп. выплата, отмеченная управляющим; процент и сумма копируются из справочника.
  */
 export type PayrollBonus = Prisma.PayrollBonusModel
 /**
